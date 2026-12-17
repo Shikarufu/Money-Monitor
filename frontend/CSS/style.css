@@ -6,10 +6,15 @@
 }
 
 body{
+  font-family: "Dosis", sans-serif;
+  background: rgb(255, 210, 178);
+}
+
+.contain{
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 600px;
+  min-height: 90vh;
   background: rgb(255, 210, 178);
 }
 
@@ -97,10 +102,15 @@ body{
   color: black;
 }
 
+
+footer{
+  background: rgb(255, 210, 178);
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.2rem;
+}
+
 @media screen and (max-width:966px) {
-  body{
-    min-height: 900px;
-  }
   .container{
     width: 20%;
   }
