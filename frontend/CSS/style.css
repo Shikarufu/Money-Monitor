@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  border: 1px solid lightgreen;
+  /* border: 1px solid lightgreen; */
 }
 
 body{
@@ -31,6 +31,7 @@ body{
   border-radius: .5rem;
   padding: 1rem;
   margin-top: 1rem;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
 .formBox h3{
@@ -55,12 +56,18 @@ body{
   transition:all .3s ease-in;
 }
 
+.formBox .form input:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
 .formBox .form  input::placeholder {
   color: black;
 }
 
 .formBox .form  input:focus{
   outline: none;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
 }
 
 .formBox .signIn{
@@ -69,5 +76,52 @@ body{
   background: lightblue;
   color: black;
   font-weight: 700;
+  border-style: none;
   width: 30%;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: .5rem;
+  transition: .3s ease;
+}
+
+.formBox .signIn:hover{
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.formBox p{
+  font-size: 1.1rem;
+}
+
+.formBox p a{
+  color: black;
+}
+
+@media screen and (max-width:966px) {
+  body{
+    min-height: 900px;
+  }
+  .container{
+    width: 20%;
+  }
+
+  .container h2{
+    font-size: 2.2rem;
+  }
+
+  .formBox{
+    width: 80%;
+  }
+
+  .formBox h3{
+    font-size: 1.5rem;
+  }
+
+  .formBox .form{
+    width: 100%;
+  }
+
+  .formBox .form input{
+    padding: 15px;
+  }
 }
