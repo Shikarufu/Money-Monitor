@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# Configuration
+IMPORT_DIR="./imported_images"
+
+# Create import directory if it doesn't exist
+mkdir -p "$IMPORT_DIR"
+
+# Check if an argument was provided
+if [ -z "$1" ]; then
+    echo "Usage: $0 <path-to-image>"
+    exit 1
+fi
+
+SRC_IMAGE="$1"
+
+# Check if the source file exists
+if [ ! -f "$SRC_IMAGE" ]; then
+    echo "Error: File '$SRC_IMAGE' does not exist."
+    exit 1
+fi
+
+# Extract filename and set destination path
+FILENAME=$(basename "$SRC_IMAGE")
+DEST_PATH="$IMPORT_DIR/$FILENAME"
+
+# Handle duplicate file names by appending a timestamp if necessary
+if [ -f "$DEST_PATH" ]; then
+    TIMESTAMP=$(date +%s)
+    EXTENSION="${FILENAME##*.}"
+    BASENAME="${FILENAME%.*}"
+    FILENAME="${BASENAME}_${TIMESTAMP}.${EXTENSION}"
+    DEST_PATH="$IMPORT_DIR/$FILENAME"
+fi
+
+# Import (copy) the image
+cp "$SRC_IMAGE" "$DEST_PATH"
+echo "[+] Successfully imported: $FILENAME"
+echo "[+] Saved to: $DEST_PATH"
+
+# Preview the image using available system viewers
+echo "[+] Opening preview..."
+if command -v xdg-open &> /dev/null; then
+    xdg-open "$DEST_PATH" &> /dev/null &
+elif command -v feh &> /dev/null; then
+    feh "$DEST_PATH" &> /dev/null &
+elif command -v eog &> /dev/null; then
+    eog "$DEST_PATH" &> /dev/null &
+elif command -v display &> /dev/null; then
+    display "$DEST_PATH" &> /dev/null &
+else
+    echo "[-] Note: No GUI image viewer detected (xdg-open, feh, eog, display). Image was imported successfully, but preview could not be opened automatically."
+fi
