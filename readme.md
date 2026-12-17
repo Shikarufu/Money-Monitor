@@ -1,0 +1,62 @@
+# Money Monitor
+
+A clean and lightweight web application designed to help users monitor and manage their personal finances.
+
+## Features
+
+- **Modern UI:** Responsive layout with a soft peach, seashell, and light blue color theme.
+- **User Authentication Interface:** Clean Sign In form with smooth hover and focus transitions.
+- **Navigation & Footer:** Structured header with quick navigation links and a responsive footer.
+- **Mobile Friendly:** Adapts smoothly across desktop and smaller screens.
+
+## Project Structure
+
+```text
+Money-Monitor/
+├── frontend/
+│   └── CSS/
+│       └── style.css
+├── images/
+│   └── logo.png
+├── index.html
+├── LICENSE
+└── readme.md
+```
+
+## Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Shikarufu/Money-Monitor.git
+   ```
+
+2. **Open the project folder:**
+   ```bash
+   cd Money-Monitor
+   ```
+
+3. **Run the project:**
+   Open `index.html` directly in your web browser, or use the **Live Server** extension in VS Code.
+
+## Check it out
+- **Shikarufu** – [View page](https://shikarufu.github.io/Money-Monitor/)
+
+## Built With
+
+- **HTML5** – Page structure
+- **CSS3** – Flexbox layout, transitions, and responsive media queries
+
+## Future Enhancements
+
+- [ ] Connect Sign In / Sign Up forms to backend authentication
+- [ ] Add income and expense tracking dashboard
+- [ ] Include charts and monthly spending summaries
+- [ ] Add dark mode support
+
+## Author
+
+- **Shikarufu** – [GitHub Profile](https://github.com/Shikarufu)
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
