@@ -35,7 +35,7 @@ confirmPassword.addEventListener("input",()=>{
     CfMsg.className="notMatch";
   }
 });
-const fields = document.querySelectorAll(".formBox .form input, .formBox .form textarea");
+const fields = document.querySelectorAll(".formBox .form input#password, .formBox .form input#confirmPassword, .formBox .form textarea");
 
 fields.forEach(field => {
   field.style.color = "#efefef";
