@@ -7,7 +7,7 @@
 
 body{
   font-family: "Dosis", sans-serif;
-  background: rgb(255, 210, 178);
+  background: #004643;
 }
 
 .contain{
@@ -15,7 +15,6 @@ body{
   justify-content: center;
   align-items: center;
   min-height: 90vh;
-  background: rgb(255, 210, 178);
 }
 
 .container{
@@ -28,6 +27,11 @@ body{
 
 .container h2{
   font-size: 4rem;
+  color: #fffffe;
+}
+
+.contain h2 span{
+  color: #f9bc60;
 }
 
 .formBox{
@@ -41,7 +45,7 @@ body{
 
 .formBox h3{
   font-size: 2rem;
-
+  color: #e16162;
 }
 
 .formBox .form{
@@ -66,19 +70,35 @@ body{
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
 }
 
-.formBox .form  input::placeholder {
-  color: black;
+.formBox .form  input::placeholder{
+  color: #26cc9d;
 }
+
+.formBox .form input,
+textarea{
+  color: #199874;
+} 
 
 .formBox .form  input:focus{
   outline: none;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
 }
 
+.notMatch {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.match {
+  color: rgb(47, 235, 47);
+  font-weight: 600;
+}
+
+
 .formBox .signIn{
   padding: .5rem;
   border-radius: .5rem;
-  background: lightblue;
+  background: #f9bc60;
   color: black;
   font-weight: 700;
   border-style: none;
@@ -99,15 +119,16 @@ body{
 }
 
 .formBox p a{
-  color: black;
+  color: #45c9a3;
+  font-weight: 600;
 }
 
 
 footer{
-  background: rgb(255, 210, 178);
   text-align: center;
   padding: 1rem;
   font-size: 1.2rem;
+  color: #fffffe;
 }
 
 @media screen and (max-width:966px) {
@@ -133,5 +154,11 @@ footer{
 
   .formBox .form input{
     padding: 15px;
+  }
+
+  .formBox .signIn:hover,
+  .formBox .form input:hover{
+    transform: none;
+    box-shadow: none;
   }
 }

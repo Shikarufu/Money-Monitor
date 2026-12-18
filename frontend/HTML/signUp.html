@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Monitor | Sign Up</title>
+    <link rel="stylesheet" href="/frontend/CSS/signUp.css">
+    <link rel="icon" href="/images/logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Bitcount+Grid+Double:wght@100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Caveat:wght@400..700&family=Comic+Relief:wght@400;700&family=Dosis:wght@200..800&family=Exo:ital,wght@0,100..900;1,100..900&family=Fasthand&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script defer src="/frontend/Javascript/signUp.js"></script>
+  </head>
+  <body>
+    <div class="backBtn">
+      <a href="/index.html" id="backBtn" class="btn">
+        <svg
+          xmlns="http://w3.org"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Back
+      </a>
+    </div>
+
+    <div class="contain">
+      <main class="container">
+        <h2>Welcome to <span>Money Monitor</span></h2>
+        
+        <div class="formBox">
+          <h3>Create account</h3>
+          <div class="form">
+            <input type="text" placeholder="How can we call you?">
+            <input type="text" placeholder="Enter your email" />
+            <span  id="pwMsg"></span>
+            <input  type="password" onkeyup="checkPw()" placeholder="Enter your password" id="password"  />
+            <span  id="CfMsg"></span>
+            <input type="password" onkeyup="checkPw()" placeholder="Confirm your password" id="confirmPassword" />
+            
+          </div>
+          <button class="signUp">Sign Up</button>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <h4>&copy;2026 Money Monitor. All rights reserved.</h4>
+    </footer>
+  </body>
+</html>

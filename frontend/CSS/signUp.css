@@ -1,0 +1,197 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid lightgreen;
+}
+
+body{
+  font-family: "Dosis", sans-serif;
+  background: #004643;
+}
+
+.backBtn {
+  position: fixed;
+  top: 5%;
+  left: 2%;
+  border: none;
+  width: 5rem;
+  transition: all 0.3s ease-in;
+}
+
+.backBtn:hover{
+  transform: translateY(-4px);
+}
+
+.backBtn .btn{
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: black;
+  font-weight: 700;
+  padding: 0.3rem;
+  background: #abd1c6;
+  border-radius: 1rem;
+}
+
+.contain{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+}
+
+.container{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.container h2{
+  font-size: 4rem;
+  color: #fffffe;
+}
+
+.contain h2 span{
+  color: #f9bc60;
+}
+
+
+.formBox{
+  background: seashell;
+  text-align: center;
+  border-radius: .5rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.formBox h3{
+  font-size: 2rem;
+  color: #e16162;
+}
+
+.formBox .form{
+  width: 500px;
+  margin-top: 1rem;
+}
+
+
+.formBox .form input {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  color: #161101;
+  transition:all .3s ease-in;
+}
+
+.formBox .form input:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.formBox .form  input::placeholder{
+  color: #26cc9d;
+}
+
+.formBox .form input,
+textarea{
+  color: #199874;
+} 
+
+.formBox .form  input:focus{
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.notMatch {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.match {
+  color: rgb(47, 235, 47);
+  font-weight: 600;
+}
+
+.formBox .signUp{
+  padding: .5rem;
+  border-radius: .5rem;
+  background: #f9bc60;
+  color: black;
+  font-weight: 700;
+  border-style: none;
+  width: 30%;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: .5rem;
+  margin-top: 1rem;
+  transition: .3s ease;
+}
+
+.formBox .signUp:hover{
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.formBox p{
+  font-size: 1.1rem;
+}
+
+.formBox p a{
+  color: black;
+}
+
+
+footer{
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.2rem;
+  color: #fffffe;
+}
+
+@media screen and (max-width:966px) {
+  .container{
+    width: 20%;
+  }
+
+  .container h2{
+    font-size: 2.2rem;
+  }
+
+  .formBox{
+    width: 80%;
+  }
+
+  .formBox h3{
+    font-size: 1.5rem;
+  }
+
+  .formBox .form{
+    width: 100%;
+  }
+
+  .formBox .form input{
+    padding: 15px;
+  }
+
+  .formBox .signUp:hover,
+  .formBox .form input:hover,
+  .backBtn:hover{
+    transform: none;
+    box-shadow: none;
+  }
+
+  .backBtn{
+    top: 10%;
+  }
+  .backBtn .btn{
+    padding: .3rem;
+    border-radius: 1rem;
+  }
+}
