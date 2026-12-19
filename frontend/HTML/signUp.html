@@ -36,8 +36,8 @@
         <div class="formBox">
           <h3>Create account</h3>
           <div class="form">
-            <input type="text" placeholder="How can we call you?">
-            <input type="text" placeholder="Enter your email" />
+            <input type="text" id="name" placeholder="How can we call you?">
+            <input type="text" id="email" placeholder="Enter your email" />
             <span  id="pwMsg"></span>
             <input  type="password" onkeyup="checkPw()" placeholder="Enter your password" id="password" autocomplete="off" />
             <span  id="CfMsg"></span>
@@ -47,6 +47,14 @@
           <button class="signUp">Sign Up</button>
         </div>
       </main>
+    </div>
+
+    <div class="msgModal" id="msgModal">
+      <div class="modalContent">
+        <h2 id="headMsg">a</h2>
+        <p id="subMsg">a</p>
+        <button id="okayBtn">Okay</button>
+      </div>
     </div>
 
     <footer>

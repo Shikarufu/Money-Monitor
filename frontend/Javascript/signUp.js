@@ -65,3 +65,54 @@ function checkPw(){
     CfMsg.className = "notMatch";
   }
 }
+
+const signUpBtn=document.querySelector(".signUp");
+const Name=document.getElementById("name"),
+      email=document.getElementById("email"),
+      msgModal=document.getElementById("msgModal"),
+      headMsg=document.getElementById("headMsg"),
+      subMsg=document.getElementById("subMsg"),
+      okayBtn=document.getElementById("okayBtn");
+
+signUpBtn.addEventListener("click",async()=>{
+  const createUser={
+    name:Name.value,
+    email:email.value,
+    password:password.value,
+  };
+
+  try{
+    const response=await fetch("http://localhost:8082/api/users/register",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify(createUser),
+    });
+    const data=await response.json();
+    if(response.ok){
+      msgModal.classList.add("show");
+      headMsg.textContent="Success";
+      subMsg.textContent=data.msg;
+    }
+    if(!response.ok){
+      msgModal.classList.add("show");
+      headMsg.textContent="Error";
+      subMsg.textContent=data.msg;
+    }
+  }catch(error){
+    console.log("Server is offline");
+  }
+});
+
+
+okayBtn.addEventListener("click",()=>{
+  msgModal.classList.remove("show");
+  Name.value="";
+  email.value="";
+  password.value="";
+  confirmPassword.value="";
+  confirmPassword.style.backgroundColor = "#ffff";
+  password.style.backgroundColor = "#ffff";
+  pwMsg.style.display="none";
+});
