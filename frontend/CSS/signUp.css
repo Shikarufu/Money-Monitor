@@ -244,4 +244,12 @@ footer{
     padding: .3rem;
     border-radius: 1rem;
   }
+
+  .modalContent{
+    width: 60%;
+  }
+
+  .modalContent #okayBtn{
+    width: 50%;
+  }
 }

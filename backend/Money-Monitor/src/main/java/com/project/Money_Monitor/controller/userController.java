@@ -47,6 +47,10 @@ public class userController {
             return ResponseEntity.badRequest().body(Map.of("msg","This password "+pw+" is already exists"));
         }
 
+        if(pw.length() < 8){
+            return ResponseEntity.badRequest().body(Map.of("msg","Needs "+(8-pw.length())+" characters more"));
+        }
+
         userRepository.save(user);
         return ResponseEntity.ok().body(Map.of("msg","Sign up successful!"));
     }

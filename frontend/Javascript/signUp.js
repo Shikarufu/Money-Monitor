@@ -3,7 +3,10 @@ const password=document.getElementById("password"),
       confirmPassword=document.getElementById("confirmPassword"),
       CfMsg=document.getElementById("CfMsg");
 
+
 password.addEventListener("input",()=>{
+  pwMsg.style.display="block";
+
   if(password.value.length >= 8){
     pwMsg.textContent="Password length is valid";
     pwMsg.className="match";
@@ -21,6 +24,8 @@ password.addEventListener("input",()=>{
 
 
 confirmPassword.addEventListener("input",()=>{
+  CfMsg.style.display="block";
+
   if(confirmPassword.value.length >= 8){
     CfMsg.textContent="Password length is valid";
     CfMsg.className="match";
@@ -75,11 +80,21 @@ const Name=document.getElementById("name"),
       okayBtn=document.getElementById("okayBtn");
 
 signUpBtn.addEventListener("click",async()=>{
+  
+
+
   const createUser={
     name:Name.value,
     email:email.value,
     password:password.value,
   };
+
+  function showMsg(title,subTitle,color){
+    msgModal.classList.add("show");
+    headMsg.textContent=title;
+    headMsg.style.color=color;
+    subMsg.textContent=subTitle;
+  }
 
   try{
     const response=await fetch("http://localhost:8082/api/users/register",{
@@ -91,17 +106,13 @@ signUpBtn.addEventListener("click",async()=>{
     });
     const data=await response.json();
     if(response.ok){
-      msgModal.classList.add("show");
-      headMsg.textContent="Success";
-      subMsg.textContent=data.msg;
+      showMsg("Success",data.msg,"#52FF5D");
     }
     if(!response.ok){
-      msgModal.classList.add("show");
-      headMsg.textContent="Error";
-      subMsg.textContent=data.msg;
+      showMsg("Error",data.msg,"#ff0000");        
     }
   }catch(error){
-    console.log("Server is offline");
+    showMsg("Error","Server is offline","#ff0000");    
   }
 });
 
@@ -112,7 +123,9 @@ okayBtn.addEventListener("click",()=>{
   email.value="";
   password.value="";
   confirmPassword.value="";
-  confirmPassword.style.backgroundColor = "#ffff";
-  password.style.backgroundColor = "#ffff";
+  confirmPassword.style.backgroundColor = "";
+  password.style.backgroundColor = "";
+  confirmPassword.classList.remove("active");
   pwMsg.style.display="none";
+  CfMsg.style.display="none";
 });

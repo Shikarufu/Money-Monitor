@@ -1,5 +1,6 @@
 const password=document.getElementById("password"),
       msg=document.getElementById("msg");
+const signIn=document.querySelector(".signIn");
 
 
 password.addEventListener("input",()=>{
@@ -18,3 +19,5 @@ password.addEventListener("input",()=>{
     msg.className="notMatch";
   }
 });
+
+
