@@ -72,6 +72,14 @@ public class userController {
     public ResponseEntity<?> logUserIn(@RequestBody loginRequest lr){
         Optional<users> user=userRepository.findByEmail(lr.getEmail());
 
+        if((lr.getEmail() == null) || (lr.getEmail().isBlank())){
+            return ResponseEntity.badRequest().body(Map.of("msg","Email is require"));
+        }
+
+        if((lr.getPassword() == null) || (lr.getPassword().isBlank())){
+            return ResponseEntity.badRequest().body(Map.of("msg","Password is require"));
+        }
+
         if(user.isEmpty()){
             return ResponseEntity.status(404).body(Map.of("msg","Email not found"));
         }

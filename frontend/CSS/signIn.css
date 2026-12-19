@@ -95,7 +95,8 @@ textarea{
 }
 
 
-.formBox .signIn{
+.formBox .signIn,
+.modalContent #okayBtn{
   padding: .5rem;
   border-radius: .5rem;
   background: #f9bc60;
@@ -109,7 +110,8 @@ textarea{
   transition: .3s ease;
 }
 
-.formBox .signIn:hover{
+.formBox .signIn:hover,
+.modalContent #okayBtn:hover{
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
   transform: translateY(-3px);
 }
@@ -122,6 +124,54 @@ textarea{
   color: #45c9a3;
   font-weight: 600;
 }
+
+.msgModal{
+  position:fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all .3s ease;
+}
+
+.msgModal.show{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modalContent{
+  background: #26cc9d;
+  width: 20%;
+  text-align: center;
+  border-radius: .5rem;
+  padding: 1rem;
+  height: fit-content;
+  box-shadow: 0 0 100px rgba(78, 255, 205, 0.701);
+  transform: scale(0.5);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+}
+
+.msgModal.show .modalContent{
+  transform: scale(1);
+}
+
+.modalContent h2{
+  font-size: 2.5rem;
+}
+
+.modalContent p{
+  font-size: 1.5rem;
+  margin-bottom: .5rem;
+}
+
 
 
 footer{
@@ -157,8 +207,18 @@ footer{
   }
 
   .formBox .signIn:hover,
-  .formBox .form input:hover{
+  .formBox .form input:hover,
+  .modalContent #okayBtn:hover{
     transform: none;
     box-shadow: none;
   }
+
+  .modalContent{
+    width: 60%;
+  }
+
+  .modalContent #okayBtn{
+    width: 50%;
+  }
+
 }
