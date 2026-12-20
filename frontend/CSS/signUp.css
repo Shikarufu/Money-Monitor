@@ -8,6 +8,12 @@
 body{
   font-family: "Dosis", sans-serif;
   background: #004643;
+  opacity: 1;
+  transition: .3s ease;
+}
+
+body.fade-out{
+  opacity:0;
 }
 
 .backBtn {

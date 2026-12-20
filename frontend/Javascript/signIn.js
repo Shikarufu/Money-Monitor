@@ -2,7 +2,8 @@ const password=document.getElementById("password"),
       msg=document.getElementById("msg"),
       email=document.getElementById("email"),
       msgModal=document.getElementById("msgModal"),
-      okayBtn=document.getElementById("okayBtn");
+      okayBtn=document.getElementById("okayBtn"),
+      signUp=document.getElementById("signUp");
 
 const signIn=document.querySelector(".signIn");
 
@@ -60,6 +61,14 @@ signIn.addEventListener("click",async()=>{
   catch(error){
     showMsg("Error","Server is offline","#ff0000");
   }
+});
+
+signUp.addEventListener("click",(e)=>{
+  e.preventDefault();
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{
+    window.location.href="./frontend/HTML/signUp.html";
+  },500);
 });
 
 

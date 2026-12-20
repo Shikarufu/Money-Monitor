@@ -1,8 +1,17 @@
 const password=document.getElementById("password"),
       pwMsg=document.getElementById("pwMsg"),
       confirmPassword=document.getElementById("confirmPassword"),
-      CfMsg=document.getElementById("CfMsg");
+      CfMsg=document.getElementById("CfMsg"),
+      backBtn=document.getElementById("backBtn");
 
+
+backBtn.addEventListener("click",(e)=>{
+  e.preventDefault();
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{
+    window.location.href="../../index.html";
+  },500);
+});
 
 password.addEventListener("input",()=>{
   pwMsg.style.display="block";
@@ -79,7 +88,9 @@ const Name=document.getElementById("name"),
       subMsg=document.getElementById("subMsg"),
       okayBtn=document.getElementById("okayBtn");
 
-signUpBtn.addEventListener("click",async()=>{
+let isSignUpSuccess=false;
+
+signUpBtn.addEventListener("click",async(e)=>{
   
 
 
@@ -89,8 +100,9 @@ signUpBtn.addEventListener("click",async()=>{
     password:password.value,
   };
 
-  function showMsg(title,subTitle,color){
+  function showMsg(title,subTitle,color,success=false){
     msgModal.classList.add("show");
+    isSignUpSuccess=success;
     headMsg.textContent=title;
     headMsg.style.color=color;
     subMsg.textContent=subTitle;
@@ -106,26 +118,38 @@ signUpBtn.addEventListener("click",async()=>{
     });
     const data=await response.json();
     if(response.ok){
-      showMsg("Success",data.msg,"#52FF5D");
+      showMsg("Success",data.msg,"#52FF5D",true);
     }
     if(!response.ok){
-      showMsg("Error",data.msg,"#ff0000");        
+      showMsg("Error",data.msg,"#ff0000",false);        
     }
   }catch(error){
-    showMsg("Error","Server is offline","#ff0000");    
+    showMsg("Error","Server is offline","#ff0000",false);    
   }
 });
 
 
-okayBtn.addEventListener("click",()=>{
+okayBtn.addEventListener("click",(e)=>{
   msgModal.classList.remove("show");
-  Name.value="";
-  email.value="";
-  password.value="";
-  confirmPassword.value="";
-  confirmPassword.style.backgroundColor = "";
-  password.style.backgroundColor = "";
-  confirmPassword.classList.remove("active");
-  pwMsg.style.display="none";
-  CfMsg.style.display="none";
+
+  if(isSignUpSuccess){
+    e.preventDefault();
+    document.body.classList.add("fade-out");
+    setTimeout(()=>{
+      window.location.href="../../index.html";
+    },500);
+  }
+  else{
+    Name.value="";
+    email.value="";
+    password.value="";
+    confirmPassword.value="";
+    confirmPassword.style.backgroundColor = "";
+    password.style.backgroundColor = "";
+    confirmPassword.classList.remove("active");
+    pwMsg.style.display="none";
+    CfMsg.style.display="none";
+  }
+
+
 });
