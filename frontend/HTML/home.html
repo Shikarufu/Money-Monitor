@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Monitor | Home</title>
+    <link rel="icon" href="../../images/logo.png" />
+    <link rel="stylesheet" href="../CSS/home.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Angkor&family=Bitcount+Grid+Double:wght@100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Caveat:wght@400..700&family=Comic+Relief:wght@400;700&family=Dosis:wght@200..800&family=Exo:ital,wght@0,100..900;1,100..900&family=Fasthand&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script defer src="../Javascript/home.js"></script>
+  </head>
+  <body>
+    <div class="contain">
+      <main class="container">
+        <h2>Welcome to <span>Money Monitor</span></h2>
+        <div class="box">
+          <div class="selector">
+            <select name="" id="selecT">
+              <option value="main" disabled selected>Choose Option</option>
+              <option value="last">Last Month</option>
+              <option value="this">This Month</option>
+            </select>
+          </div>
+          <input
+            type="text"
+            id="amount"
+            placeholder="Please enter amount of money"
+          />
+          <button id="addBtn">Add</button>
+
+          <div class="dataFlow">
+            <p id="total">Total: $</p>
+            <table>
+              <thead>
+                <th>Id</th>
+                <th>Amount</th>
+                <th>Date</th>
+              </thead>
+
+              <tbody id="dataBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+const addBtn=document.getElementById("addBtn"),
+      dataBody=document.getElementById("dataBody"),
+      amountInput=document.getElementById("amount"),
+      selector=document.getElementById("selecT"),
+      totalText=document.getElementById("total");
+
+
+// getMonth() return as index
+// if we take getMonth() -1 means 11-1=1 so it is november
+
+function month_key(period){
+  const now=new Date();
+  const target=period === "last" ? new Date(now.getFullYear(),now.getMonth()-1,1) : now;
+
+  const year=target.getFullYear();
+  const month=String(target.getMonth()+1).padStart(2,"0");
+  return `${year}-${month}`;
+}
+
+function getEntries(monthKey){
+  const raw=localStorage.getItem(`money_${monthKey}`);
+
+  return raw ? JSON.parse(raw):[];
+}
+
+function saveEntries(monthKey,entries){
+  localStorage.setItem(`money_${monthKey}`,JSON.stringify(entries));
+}
+
+function renderTable(){
+  const period=selector.value;
+  const monthKey=month_key(period);
+  const entries=getEntries(monthKey);
+
+  // console.log(period,monthKey,entries);
+  dataBody.innerHTML=``;
+  let total=0;
+
+  if(entries.length === 0){
+    dataBody.innerHTML=`<tr><td colspan="3" style="text-align:center;">No data found</td></tr>`;
+  }
+  else{
+    entries.forEach(item=>{
+      total += Number(item.amount);
+      const row =document.createElement("tr");
+
+      row.innerHTML=`
+        <td>${item.id}</td>
+        <td>$${Number(item.amount).toFixed(2)}</td>
+        <td>${item.date}</td>
+      `;
+
+      dataBody.appendChild(row);
+    });
+  }
+
+  totalText.textContent=`Total (${monthKey}): $${total.toFixed(2)}`;
+
+}
+
+function addEntries(){
+  const amount=parseFloat(amountInput.value);
+  if(isNaN(amount) || (amount<=0)){
+    alert("Enter number only");
+    return;
+  }
+
+  const thisMonthKey=month_key("this");
+  const entries=getEntries(thisMonthKey);
+
+  entries.unshift({
+    id:entries.length + 1,
+    amount:amount,
+    date:new Date().toLocaleString()
+  });
+
+  saveEntries(thisMonthKey,entries);
+  amountInput.value="";
+  selector.value="this";
+  renderTable();
+}
+
+addBtn.addEventListener("click",addEntries);
+amountInput.addEventListener("input",(e)=>{
+  if(e.key === "Enter") console.log("Hello");
+});
+selector.addEventListener("change",renderTable);
+
+renderTable();

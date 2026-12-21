@@ -1,0 +1,166 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* border:1px solid lightgreen; */
+}
+
+body{
+  font-family: "Dosis", sans-serif;
+  background: #004643;
+}
+
+body.fade-out{
+  opacity:0;
+}
+
+.contain{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+}
+
+.container{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container h2{
+  font-size: 4rem;
+  color: #fffffe;
+}
+
+.contain h2 span{
+  color: #f9bc60;
+}
+
+.box{
+  background: seashell;
+  border-radius: .5rem;
+  padding: 1rem;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.671);
+  width: 30%;
+}
+
+.box input{
+  padding: .7rem;
+  background: #c2ffb4;
+  border-style: none;
+  margin-top: 1rem;
+  border-radius: .5rem;
+  width: 90%;
+}
+
+.box input:focus{
+  outline: none;
+}
+
+.box button{
+  padding: .4rem;
+  border-radius: .5rem;
+  border-style: none;
+  background: #f9bc60;
+  margin-left: .4rem;
+}
+
+.selector{
+  width: 150px;
+  position: relative;
+}
+
+.selector::before,
+.selector::after{
+  --size:0.3rem;
+  position: absolute;
+  content: "";
+  right: 1rem;
+  pointer-events: none;
+}
+
+.selector::before {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-bottom: var(--size) solid black;
+  top: 30%;
+}
+
+.selector::after {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-top: var(--size) solid black;
+  top: 50%;
+}
+
+.selector select{
+  padding: .5rem;
+  border-radius: .5rem;
+  background: #b1efff;
+  width: 100%;
+  font-size: .9rem;
+  border: 1px solid #8cff00;
+  cursor: pointer;
+
+  appearance: none;
+  /* for safari and chrome */
+  -webkit-appearance: none;
+  /* for firefox */
+  -moz-appearance: none;
+
+  transform: all .3s ease;
+}
+
+/* Styles the dropdown items inside the open list */
+.selector select option {
+  background-color: #b1efff;
+  color: #000000;
+  font-weight: 500;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.selector select option:hover{
+  background: #38ffe8;
+}
+
+
+
+
+.selector select option:disabled {
+  color: #ed0da2;
+}
+
+.dataFlow{
+  margin-top: 1rem;
+}
+
+.dataFlow table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+@media screen and (max-width:966px) {
+  .container{
+    width: 20%;
+  }
+
+  .container h2{
+    font-size: 2rem;
+  }
+
+
+  .box{
+    width: 80%;
+  }
+
+  .box input{
+    width: 80%;
+  }
+
+  .selector select 
+
+}
