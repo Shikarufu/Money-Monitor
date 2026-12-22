@@ -43,7 +43,7 @@ body.fade-out{
   border-radius: .5rem;
   padding: 1rem;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.671);
-  width: 30%;
+  width: 50%;
 }
 
 .box input{
@@ -65,6 +65,14 @@ body.fade-out{
   border-style: none;
   background: #f9bc60;
   margin-left: .4rem;
+  transition:.3s ease;
+  cursor:pointer;
+  width: 8%;
+  font-weight: 700;
+}
+
+.box button:hover{
+  transform: translateY(-3px);
 }
 
 .selector{
@@ -113,7 +121,7 @@ body.fade-out{
   transform: all .3s ease;
 }
 
-/* Styles the dropdown items inside the open list */
+
 .selector select option {
   background-color: #b1efff;
   color: #000000;
@@ -143,6 +151,104 @@ body.fade-out{
   margin-top: 1rem;
 }
 
+.dataBody{
+  width: 100%;
+}
+
+
+.msgModal{
+  position:fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all .3s ease;
+}
+
+.msgModal.show{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modalContent{
+  background: #26cc9d;
+  width: 20%;
+  text-align: center;
+  border-radius: .5rem;
+  padding: 1rem;
+  height: fit-content;
+  box-shadow: 0 0 100px rgba(78, 255, 205, 0.701);
+  transform: scale(0.5);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+}
+
+.msgModal.show .modalContent{
+  transform: scale(1);
+}
+
+.modalContent h2{
+  font-size: 2.5rem;
+}
+
+.modalContent p{
+  font-size: 1.5rem;
+  margin-bottom: .5rem;
+}
+
+.modalContent #okayBtn{
+  padding: .5rem;
+  border-radius: .5rem;
+  background: #f9bc60;
+  color: black;
+  font-weight: 700;
+  border-style: none;
+  width: 30%;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: .5rem;
+  transition: .3s ease;
+}
+
+.modalContent #okayBtn:hover{
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+tbody tr td{
+  text-align: center;
+  padding: .5rem;
+}
+
+.btn{
+  /* width: 100%; */
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.btn #editBtn,
+.btn #deleteBtn{
+  padding: .3rem;
+  width: 50px;
+}
+
+.btn #editBtn{
+  background: #38ffe8;
+}
+
+.btn #deleteBtn{
+  background: red;
+  color: rgb(60, 60, 60);
+}
+
 @media screen and (max-width:966px) {
   .container{
     width: 20%;
@@ -161,6 +267,9 @@ body.fade-out{
     width: 80%;
   }
 
-  .selector select 
+  .modalContent #okayBtn:hover,
+  .box button:hover{
+    transform: none;
+  }
 
 }

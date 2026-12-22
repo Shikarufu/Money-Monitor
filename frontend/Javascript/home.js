@@ -2,11 +2,22 @@ const addBtn=document.getElementById("addBtn"),
       dataBody=document.getElementById("dataBody"),
       amountInput=document.getElementById("amount"),
       selector=document.getElementById("selecT"),
-      totalText=document.getElementById("total");
+      totalText=document.getElementById("total"),
+      msgModal=document.getElementById("msgModal"),
+      headMsg=document.getElementById("headMsg"),
+      subMsg=document.getElementById("subMsg"),
+      okayBtn=document.getElementById("okayBtn");
 
 
 // getMonth() return as index
 // if we take getMonth() -1 means 11-1=1 so it is november
+
+function showMsg(title,subTitle,color){
+  msgModal.classList.add("show");
+  headMsg.textContent=title;
+  subMsg.textContent=subTitle;
+  headMsg.style.color=color;
+}
 
 function month_key(period){
   const now=new Date();
@@ -37,7 +48,7 @@ function renderTable(){
   let total=0;
 
   if(entries.length === 0){
-    dataBody.innerHTML=`<tr><td colspan="3" style="text-align:center;">No data found</td></tr>`;
+    dataBody.innerHTML=`<tr><td colspan="4" style="text-align:center;">No data found</td></tr>`;
   }
   else{
     entries.forEach(item=>{
@@ -48,6 +59,12 @@ function renderTable(){
         <td>${item.id}</td>
         <td>$${Number(item.amount).toFixed(2)}</td>
         <td>${item.date}</td>
+        <td>
+          <div class="btn">
+            <button id="editBtn">Edit</button>
+            <button id="deleteBtn">Delete</button>
+          </div>
+        </td>
       `;
 
       dataBody.appendChild(row);
@@ -61,7 +78,7 @@ function renderTable(){
 function addEntries(){
   const amount=parseFloat(amountInput.value);
   if(isNaN(amount) || (amount<=0)){
-    alert("Enter number only");
+    showMsg("Error","Enter number only","#ff0000");
     return;
   }
 
@@ -85,5 +102,10 @@ amountInput.addEventListener("input",(e)=>{
   if(e.key === "Enter") console.log("Hello");
 });
 selector.addEventListener("change",renderTable);
+
+
+okayBtn.addEventListener("click",()=>{
+  msgModal.classList.remove("show");
+});
 
 renderTable();

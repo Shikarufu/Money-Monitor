@@ -6,7 +6,7 @@ const password=document.getElementById("password"),
       signUp=document.getElementById("signUp");
 
 const signIn=document.querySelector(".signIn");
-
+let isLogin=false;
 
 password.addEventListener("input",()=>{
   msg.style.display="block";
@@ -34,11 +34,12 @@ signIn.addEventListener("click",async()=>{
     password:password.value,
   }
 
-  function showMsg(title,subTitle,color){
+  function showMsg(title,subTitle,color,status=false){
     msgModal.classList.add("show");
     headMsg.textContent=title;
     subMsg.textContent=subTitle;
     headMsg.style.color=color;
+    isLogin=status;
   }
 
   try{
@@ -52,14 +53,14 @@ signIn.addEventListener("click",async()=>{
 
     const data=await response.json();
     if(response.ok){
-      showMsg("Success","Welcome!","#52FF5D");
+      showMsg("Success","Welcome!","#52FF5D",true);
     }
     if(!response.ok){
-      showMsg("Error",data.msg,"#ff0000");
+      showMsg("Error",data.msg,"#ff0000",false);
     }
   }
   catch(error){
-    showMsg("Error","Server is offline","#ff0000");
+    showMsg("Error","Server is offline","#ff0000",false);
   }
 });
 
@@ -72,9 +73,19 @@ signUp.addEventListener("click",(e)=>{
 });
 
 
-okayBtn.addEventListener("click",()=>{
+okayBtn.addEventListener("click",(e)=>{
   msgModal.classList.remove("show");
-  email.value="";
-  password.value="";
-  msg.style.display="none";
+  
+  if(isLogin){
+    e.preventDefault();
+    document.body.classList.add("fade-out");
+    setTimeout(()=>{
+      window.location.href="./frontend/HTML/home.html";
+    },500);
+  }
+  else{
+    email.value="";
+    password.value="";
+    msg.style.display="none";
+  }
 });
