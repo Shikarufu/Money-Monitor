@@ -37,15 +37,19 @@ function getEntries(monthKey){
 function saveEntries(monthKey,entries){
   localStorage.setItem(`money_${monthKey}`,JSON.stringify(entries));
 }
+const api="http://localhost:8082/api/money"
 
-function renderTable(){
+async function renderTable(){
   const period=selector.value;
-  const monthKey=month_key(period);
-  const entries=getEntries(monthKey);
+  // const monthKey=month_key(period);
+  // const entries=getEntries(monthKey);
+  const res=await fetch(`${api}/getMoney?period=${period}`);
+  const data=await res.json();
 
   // console.log(period,monthKey,entries);
   dataBody.innerHTML=``;
   let total=0;
+  const entries=data.entries || [];
 
   if(entries.length === 0){
     dataBody.innerHTML=`<tr><td colspan="4" style="text-align:center;">No data found</td></tr>`;
@@ -58,7 +62,7 @@ function renderTable(){
       row.innerHTML=`
         <td>${item.id}</td>
         <td>$${Number(item.amount).toFixed(2)}</td>
-        <td>${item.date}</td>
+        <td>${item.created_at}</td>
         <td>
           <div class="btn">
             <button id="editBtn">Edit</button>
@@ -71,30 +75,30 @@ function renderTable(){
     });
   }
 
-  totalText.textContent=`Total (${monthKey}): $${total.toFixed(2)}`;
+  totalText.textContent=`Total (${data.monthKey}): $${data.total.toFixed(2)}`;
 
 }
 
-function addEntries(){
+async function addEntries(){
   const amount=parseFloat(amountInput.value);
   if(isNaN(amount) || (amount<=0)){
     showMsg("Error","Enter number only","#ff0000");
     return;
   }
 
-  const thisMonthKey=month_key("this");
-  const entries=getEntries(thisMonthKey);
-
-  entries.unshift({
-    id:entries.length + 1,
-    amount:amount,
-    date:new Date().toLocaleString()
+  await fetch(`${api}/addMoney`,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({amount})
   });
 
-  saveEntries(thisMonthKey,entries);
+
+
   amountInput.value="";
   selector.value="this";
-  renderTable();
+  await renderTable();
 }
 
 addBtn.addEventListener("click",addEntries);

@@ -48,7 +48,7 @@ public class monthlyArchieveJob {
             return; // already saved to one file
         }
 
-        List<moneyEntry> entries = entryRepo.findByMonthKeyOrderByCreatedAtDesc(monthKey);
+        List<moneyEntry> entries = entryRepo.findByMonthKeyOrderByCreatedAtAsc(monthKey);
         if (entries.isEmpty()) {
             return;
         }

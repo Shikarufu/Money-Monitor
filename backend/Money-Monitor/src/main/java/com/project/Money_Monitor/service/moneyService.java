@@ -34,7 +34,7 @@ public class moneyService {
         YearMonth now = YearMonth.now();
         YearMonth target="last".equalsIgnoreCase(period) ? now.minusMonths(1) : now;
         String key=target.toString();
-        List<moneyEntry> entries=moneyEntryRepository.findByMonthKeyOrderByCreatedAtDesc(key);
+        List<moneyEntry> entries=moneyEntryRepository.findByMonthKeyOrderByCreatedAtAsc(key);
         BigDecimal total=moneyEntryRepository.sumAmountByMonthKey(key);
 
         return new monthSummaryResponse(key,total,entries);

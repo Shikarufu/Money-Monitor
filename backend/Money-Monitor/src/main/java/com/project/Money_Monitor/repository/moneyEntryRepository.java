@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public interface moneyEntryRepository extends JpaRepository<moneyEntry,Long> {
-    List<moneyEntry> findByMonthKeyOrderByCreatedAtDesc(String monthKey);
+    List<moneyEntry> findByMonthKeyOrderByCreatedAtAsc(String monthKey);
 
     @Query("select coalesce(sum(e.amount), 0) from moneyEntry e where e.monthKey = :monthKey")
     BigDecimal sumAmountByMonthKey(@Param("monthKey") String monthKey);
