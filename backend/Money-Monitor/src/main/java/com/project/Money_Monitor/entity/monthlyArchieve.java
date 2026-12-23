@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "money_achieve")
-public class moneyArchieve {
+public class monthlyArchieve {
     @Id
     private String monthKey;
     private String filePath;
@@ -17,7 +17,7 @@ public class moneyArchieve {
     private Integer entryCount;
     private LocalDateTime archievedAt;
 
-    public moneyArchieve(){
+    public monthlyArchieve(){
 
     }
 
