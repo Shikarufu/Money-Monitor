@@ -12,8 +12,8 @@ public class moneyEntry {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private BigDecimal amount;
-    private String month_key;
-    private LocalDateTime created_at;
+    private String monthKey;
+    private LocalDateTime createdAt;
     public moneyEntry(){
 
     }
@@ -35,18 +35,18 @@ public class moneyEntry {
     }
 
     public String getMonth_key() {
-        return month_key;
+        return monthKey;
     }
 
     public void setMonth_key(String month_key) {
-        this.month_key = month_key;
+        this.monthKey = month_key;
     }
 
     public LocalDateTime getCreated_at() {
-        return created_at;
+        return createdAt;
     }
 
     public void setCreated_at(LocalDateTime created_at) {
-        this.created_at = created_at;
+        this.createdAt = created_at;
     }
 }
