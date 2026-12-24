@@ -1,17 +1,25 @@
 package com.project.Money_Monitor.controller;
 
+import com.project.Money_Monitor.repository.moneyEntryRepository;
 import com.project.Money_Monitor.entity.moneyEntry;
 import com.project.Money_Monitor.service.moneyService;
 import com.project.Money_Monitor.service.monthSummaryResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/money")
 @CrossOrigin("*")
 public class moneyController {
+
+    @Autowired
+    moneyEntryRepository moneyEntryRepository;
+
     private final moneyService service;
 
     public moneyController(moneyService service){
@@ -29,5 +37,23 @@ public class moneyController {
     @GetMapping("/getMoney")
     public monthSummaryResponse getMoney(@RequestParam(defaultValue = "this") String period){
         return service.getPeriod(period);
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<?> updateAmount(@PathVariable Long id,@RequestBody moneyEntry me){
+        Optional<moneyEntry> mE=moneyEntryRepository.findById(id);
+
+        if(mE.isEmpty()){
+            return ResponseEntity.badRequest().body(Map.of("msg","Id not found, can not update"));
+        }
+
+        moneyEntry thisIsObj=mE.get();
+        if(me.getAmount() != null){
+            thisIsObj.setAmount(me.getAmount());
+        }
+
+        moneyEntryRepository.save(thisIsObj);
+
+        return ResponseEntity.ok().body(Map.of("msg","Updated successfully"));
     }
 }

@@ -65,8 +65,8 @@ async function renderTable(){
         <td>${item.created_at}</td>
         <td>
           <div class="btn">
-            <button id="editBtn">Edit</button>
-            <button id="deleteBtn">Delete</button>
+            <button id="editBtn" onclick="edit(${item.id}">Edit</button>
+            <button id="deleteBtn" onclick="delete(${item.id}">Delete</button>
           </div>
         </td>
       `;
@@ -78,6 +78,10 @@ async function renderTable(){
   totalText.textContent=`Total (${data.monthKey}): $${data.total.toFixed(2)}`;
 
 }
+
+// function edit(id){
+
+// }
 
 async function addEntries(){
   const amount=parseFloat(amountInput.value);
