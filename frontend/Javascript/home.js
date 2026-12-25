@@ -9,7 +9,8 @@ const addBtn=document.getElementById("addBtn"),
       okayBtn=document.getElementById("okayBtn"),
       updateModal=document.getElementById("updateModal"),
       updateBtn=document.getElementById("updateBtn"),
-      updateAmount=document.getElementById("updateAmount");
+      updateAmount=document.getElementById("updateAmount"),
+      closeBtn=document.getElementById("closeBtn");
 
 
 // getMonth() return as index
@@ -69,7 +70,7 @@ async function renderTable(){
         <td>
           <div class="btn">
             <button id="editBtn" onclick="edit(${item.id})">Edit</button>
-            <button id="deleteBtn" onclick="delete(${item.id})">Delete</button>
+            <button id="deleteBtn" onclick="deletE(${item.id})">Delete</button>
           </div>
         </td>
       `;
@@ -85,6 +86,20 @@ async function renderTable(){
 //ឲ្យ currentId ស្មើទទេរ
 let currentId=null;
 
+function deletE(id){
+  fetch(`${api}/${id}`,{
+    method:"DELETE"
+  })
+  .then(async r=>{
+    return r.json().then(d=>({ok:r.ok,d}));
+  })
+  .then(({ok,d})=>{
+    if(ok){
+      showMsg("Success",d.msg,"#52FF5D");
+      renderTable();
+    }
+  })
+}
 
 function edit(id){
   fetch(`${api}/${id}`)
@@ -95,6 +110,36 @@ function edit(id){
     updateModal.classList.add("show");
   });
 }
+
+
+updateBtn.addEventListener("click",()=>{
+
+  const updateAmounT={
+    amount:updateAmount.value,
+  }
+
+  fetch(`${api}/${currentId}`,{
+    method:"PUT",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify(updateAmounT)
+  })
+  .then(async r=>{
+    return r.json().then(data=>({ok:r.ok,data}));
+  })
+  .then(({ok,data})=>{
+    if(ok){
+      showMsg("Success",data.msg,"#52FF5D");
+      updateModal.classList.remove("show");
+      renderTable();
+    }
+  })
+});
+
+closeBtn.addEventListener("click",()=>{
+  updateModal.classList.remove("show");
+});
 
 async function addEntries(){
   const amount=parseFloat(amountInput.value);

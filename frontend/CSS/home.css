@@ -134,9 +134,6 @@ body.fade-out{
   background: #38ffe8;
 }
 
-
-
-
 .selector select option:disabled {
   color: #ed0da2;
 }
@@ -148,11 +145,33 @@ body.fade-out{
 .dataFlow table{
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1rem;
+  /* margin-top: 1rem; */
 }
 
 .dataBody{
   width: 100%;
+}
+
+table{
+  table-layout: fixed;
+}
+
+.content{
+  margin-top: 2rem;
+  max-height: 300px;
+  overflow-y: auto;
+  position: relative;
+  border-spacing: 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.718);
+  border-radius: .5rem;
+  padding: 0 .5rem 0 .5rem;
+}
+
+table thead th{
+  background: #26cc9d;
+  position: sticky;
+  top: 0;
+  padding: .5rem;
 }
 
 
@@ -228,7 +247,7 @@ body.fade-out{
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.2);
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -259,6 +278,28 @@ body.fade-out{
 
 .text{
   margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.text #closeBtn{
+  position:fixed;
+  top: -30%;
+  left: 99%;
+  padding: .5rem;
+  width: 35px;
+  height: 35px;
+  border-radius: 100%;
+  border-style: none;
+  background: red;
+  box-shadow: 0 0 10px rgba(255, 17, 17, 0.833);
+  transition: .3s ease;
+  cursor: pointer;
+}
+
+.text #closeBtn:hover{
+  box-shadow: 0 0 30px rgba(255, 17, 17, 0.833);
+  transform: translateY(-3px);
 }
 
 .updateModalContent input{
@@ -294,13 +335,13 @@ body.fade-out{
 
 tbody tr td{
   text-align: center;
-  padding: .5rem;
+  padding: .7rem;
 }
 
 .btn{
   /* width: 100%; */
   display: flex;
-  justify-content: center;
+  /* justify-content: center; */
   gap: 2rem;
 }
 
@@ -337,9 +378,38 @@ tbody tr td{
     width: 80%;
   }
 
+
+
   .modalContent #okayBtn:hover,
-  .box button:hover{
+  .box button:hover,
+  .text #closeBtn:hover,
+  .updateModalContent #updateBtn:hover{
     transform: none;
   }
 
+  .dataFlow table{
+    table-layout: auto;
+  }
+
+  .btn{
+    gap: 1rem;
+  }
+
+  .box button{
+    width: 17%;
+  }
+
+  .updateModalContent,
+  .modalContent{
+    width: 60%;
+  }
+
+  .updateModalContent #updateBtn{
+    width: 20%;
+    margin-left: .5rem;
+  }
+
+  .updateModalContent input{
+    width: 75%;
+  }
 }
