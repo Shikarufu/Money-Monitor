@@ -56,4 +56,17 @@ public class moneyController {
 
         return ResponseEntity.ok().body(Map.of("msg","Updated successfully"));
     }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<?> deleteAmount(@PathVariable Long id){
+        Optional<moneyEntry> money=moneyEntryRepository.findById(id);
+
+        if(money.isEmpty()){
+            return ResponseEntity.badRequest().body(Map.of("msg","Id not found, can not delete"));
+        }
+
+        moneyEntryRepository.deleteById(id);
+        return ResponseEntity.ok().body(Map.of("msg","Deleted Successfully"));
+
+    }
 }
