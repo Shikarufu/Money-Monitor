@@ -6,7 +6,10 @@ const addBtn=document.getElementById("addBtn"),
       msgModal=document.getElementById("msgModal"),
       headMsg=document.getElementById("headMsg"),
       subMsg=document.getElementById("subMsg"),
-      okayBtn=document.getElementById("okayBtn");
+      okayBtn=document.getElementById("okayBtn"),
+      updateModal=document.getElementById("updateModal"),
+      updateBtn=document.getElementById("updateBtn"),
+      updateAmount=document.getElementById("updateAmount");
 
 
 // getMonth() return as index
@@ -65,8 +68,8 @@ async function renderTable(){
         <td>${item.created_at}</td>
         <td>
           <div class="btn">
-            <button id="editBtn" onclick="edit(${item.id}">Edit</button>
-            <button id="deleteBtn" onclick="delete(${item.id}">Delete</button>
+            <button id="editBtn" onclick="edit(${item.id})">Edit</button>
+            <button id="deleteBtn" onclick="delete(${item.id})">Delete</button>
           </div>
         </td>
       `;
@@ -79,9 +82,19 @@ async function renderTable(){
 
 }
 
-// function edit(id){
+//ឲ្យ currentId ស្មើទទេរ
+let currentId=null;
 
-// }
+
+function edit(id){
+  fetch(`${api}/${id}`)
+  .then(r=>r.json())
+  .then(data=>{
+    currentId=data.id;
+    updateAmount.value=data.amount;
+    updateModal.classList.add("show");
+  });
+}
 
 async function addEntries(){
   const amount=parseFloat(amountInput.value);

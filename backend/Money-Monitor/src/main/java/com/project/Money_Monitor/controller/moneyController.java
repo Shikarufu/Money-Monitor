@@ -39,6 +39,19 @@ public class moneyController {
         return service.getPeriod(period);
     }
 
+//    for update and delete
+    @GetMapping("{id}")
+    public ResponseEntity<?> getAmountById(@PathVariable Long id){
+        Optional<moneyEntry> money=moneyEntryRepository.findById(id);
+
+        if(money.isEmpty()){
+            return ResponseEntity.badRequest().body(Map.of("msg","Id not found"));
+        }
+
+        return ResponseEntity.ok(money.get());
+
+    }
+
     @PutMapping("{id}")
     public ResponseEntity<?> updateAmount(@PathVariable Long id,@RequestBody moneyEntry me){
         Optional<moneyEntry> mE=moneyEntryRepository.findById(id);
