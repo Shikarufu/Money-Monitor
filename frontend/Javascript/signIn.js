@@ -54,6 +54,7 @@ signIn.addEventListener("click",async()=>{
     const data=await response.json();
     if(response.ok){
       showMsg("Success","Welcome!","#52FF5D",true);
+      localStorage.setItem("id",data.id);
     }
     if(!response.ok){
       showMsg("Error",data.msg,"#ff0000",false);

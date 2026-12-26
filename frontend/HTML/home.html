@@ -10,6 +10,13 @@
       href="https://fonts.googleapis.com/css2?family=Angkor&family=Bitcount+Grid+Double:wght@100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Caveat:wght@400..700&family=Comic+Relief:wght@400;700&family=Dosis:wght@200..800&family=Exo:ital,wght@0,100..900;1,100..900&family=Fasthand&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <script defer src="../Javascript/home.js"></script>
   </head>
   <body>
@@ -17,12 +24,32 @@
       <main class="container">
         <h2>Welcome to <span>Money Monitor</span></h2>
         <div class="box">
-          <div class="selector">
-            <select name="" id="selecT">
-              <option value="main" disabled selected>Choose Option</option>
-              <option value="last">Last Month</option>
-              <option value="this">This Month</option>
-            </select>
+          <div class="top">
+            <div class="selector">
+              <select name="" id="selecT">
+                <option value="main" disabled selected>Choose Option</option>
+                <option value="last">Last Month</option>
+                <option value="this">This Month</option>
+              </select>
+            </div>
+
+            <div class="profile">
+              <div id="avatar"><span id="userIconName"></span></div>
+              <div class="dropdown" id="dropdown">
+                <div class="row">
+                  <i class="fa-solid fa-user" style="color: rgb(88, 39, 187);"></i>
+                  <span id="username"></span>
+                </div>
+                <div class="row" style="margin:1rem 0 1rem 0;">
+                  <i class="fa-solid fa-envelope" style="color: rgb(221, 136, 18);"></i>
+                  <span id="usermail"></span>
+                </div>
+
+                <div class="row">
+                  <button id="logOut">Logout</button>
+                </div>
+              </div>
+            </div>
           </div>
           <input
             type="text"

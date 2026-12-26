@@ -75,6 +75,79 @@ body.fade-out{
   transform: translateY(-3px);
 }
 
+.top{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top .profile{
+  position: relative;
+}
+
+.top .profile #avatar{
+  background: #26cc9d;
+  width: 45px;
+  height: 45px;
+  font-size: 2rem;
+  text-align: center;
+  border-radius: 100%;
+  font-weight: bold;
+  transition: .2s ease;
+  cursor: pointer;
+}
+
+.top .profile #avatar:hover{
+  transform: translateX(-5px);
+}
+
+
+
+.top .profile .dropdown{
+  position: absolute;
+  background: #38ffe8;
+  top: -20px;
+  left: 65px;
+  padding: 1rem;
+  width: fit-content;
+  height: fit-content;
+  box-shadow: 0 0 10px rgba(56, 255, 232, 0.701);
+  border-radius: .5rem;
+  display: none;
+}
+
+.top .profile .dropdown.show{
+  display: block;
+  transform-origin: left center;
+  animation: ikou .3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ikou {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.1) scaleY(0.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.top .profile .dropdown .row{
+  display: flex;
+  gap: 1rem;
+}
+
+.top .profile .dropdown .row #logOut{
+  background: red;
+  width: 100%;
+  transition: 8s ease;
+}
+
+.top .profile .dropdown .row #logOut:hover{
+  transform: rotate(360deg) scale(1.2) translateY(-5px);
+}
+
 .selector{
   width: 150px;
   position: relative;
@@ -164,7 +237,7 @@ table{
   border-spacing: 0;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.718);
   border-radius: .5rem;
-  padding: 0 .5rem 0 .5rem;
+
 }
 
 table thead th{

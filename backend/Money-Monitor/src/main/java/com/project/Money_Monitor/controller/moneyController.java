@@ -52,6 +52,8 @@ public class moneyController {
 
     }
 
+
+
     @PutMapping("{id}")
     public ResponseEntity<?> updateAmount(@PathVariable Long id,@RequestBody moneyEntry me){
         Optional<moneyEntry> mE=moneyEntryRepository.findById(id);

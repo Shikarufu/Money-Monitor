@@ -10,11 +10,49 @@ const addBtn=document.getElementById("addBtn"),
       updateModal=document.getElementById("updateModal"),
       updateBtn=document.getElementById("updateBtn"),
       updateAmount=document.getElementById("updateAmount"),
-      closeBtn=document.getElementById("closeBtn");
+      closeBtn=document.getElementById("closeBtn"),
+      avatar=document.getElementById("avatar"),
+      dropdown=document.getElementById("dropdown"),
+      userIconName=document.getElementById("userIconName"),
+      username=document.getElementById("username"),
+      usermail=document.getElementById("usermail"),
+      logOut=document.getElementById("logOut");
 
 
 // getMonth() return as index
 // if we take getMonth() -1 means 11-1=1 so it is november
+
+
+avatar.addEventListener("click",()=>{
+  dropdown.classList.add("show");
+});
+
+document.addEventListener("click", (e) => {
+  if (
+    dropdown.classList.contains("show") &&
+    !dropdown.contains(e.target) &&
+    !avatar.contains(e.target)
+  ) {
+    dropdown.classList.remove("show");
+  }
+});
+
+
+const id=localStorage.getItem("id");
+
+if(id){
+  fetch(`http://localhost:8082/api/users/${id}`)
+  .then(async r=>{
+    return r.json().then(d=>({ok:r.ok,d}));
+  })
+  .then(({ok,d})=>{
+    if(ok){
+      userIconName.textContent=`${d.name.charAt(0).toUpperCase()}`;
+      username.textContent=d.name;
+      usermail.textContent=d.email;
+    }
+  });
+}
 
 function showMsg(title,subTitle,color){
   msgModal.classList.add("show");
