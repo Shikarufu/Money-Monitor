@@ -13,9 +13,23 @@ A clean and lightweight web application designed to help users monitor and manag
 
 ```text
 Money-Monitor/
+├── backend/
+│   ├── idea/
+│   └── Money-Monitor/
+│       ├── src/
+│       │   ├── main/...
 ├── frontend/
 │   └── CSS/
-│       └── style.css
+│       ├── home.css
+│       ├── signIn.css 
+│       └── signUp.css
+│   └── HTML/
+│       ├── home.html
+│       └── signUp.html
+│   └── Javascript/
+│       ├── home.js
+│       ├── signIn.js 
+│       └── signUp.js
 ├── images/
 │   └── logo.png
 ├── index.html
