@@ -28,15 +28,15 @@ public class moneyController {
 
     public record  addMoneyRequest(BigDecimal amount){}
 
-    @PostMapping("/addMoney")
-    public ResponseEntity<?> addMoney(@RequestBody addMoneyRequest req){
-        moneyEntry saved=service.addEntry(req.amount);
+    @PostMapping("/addMoney/{userId}")
+    public ResponseEntity<?> addMoney(@PathVariable Long userId,@RequestBody addMoneyRequest req){
+        moneyEntry saved=service.addEntry(userId,req.amount);
         return ResponseEntity.ok().body(saved);
     }
 
-    @GetMapping("/getMoney")
-    public monthSummaryResponse getMoney(@RequestParam(defaultValue = "this") String period){
-        return service.getPeriod(period);
+    @GetMapping("/getMoney/{userId}")
+    public monthSummaryResponse getMoney(@PathVariable Long userId,@RequestParam(defaultValue = "this") String period){
+        return service.getPeriod(userId,period);
     }
 
 //    for update and delete

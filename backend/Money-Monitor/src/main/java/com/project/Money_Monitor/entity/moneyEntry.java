@@ -11,11 +11,21 @@ public class moneyEntry {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    private Long userId;
     private BigDecimal amount;
     private String monthKey;
     private LocalDateTime createdAt;
     public moneyEntry(){
 
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public Long getId() {

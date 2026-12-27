@@ -39,6 +39,7 @@ document.addEventListener("click", (e) => {
 
 
 const id=localStorage.getItem("id");
+const userId=localStorage.getItem("userId");
 
 if(id){
   fetch(`http://localhost:8082/api/users/${id}`)
@@ -47,12 +48,23 @@ if(id){
   })
   .then(({ok,d})=>{
     if(ok){
+      avatar.style.display='block';
       userIconName.textContent=`${d.name.charAt(0).toUpperCase()}`;
       username.textContent=d.name;
       usermail.textContent=d.email;
+      renderTable();
     }
   });
 }
+
+logOut.addEventListener("click",(e)=>{
+  localStorage.removeItem("userId");
+  e.preventDefault();
+  document.body.classList.add("fade-out");
+  setTimeout(()=>{
+    window.location.href="../../index.html";
+  },500);
+});
 
 function showMsg(title,subTitle,color){
   msgModal.classList.add("show");
@@ -81,45 +93,7 @@ function saveEntries(monthKey,entries){
 }
 const api="http://localhost:8082/api/money"
 
-async function renderTable(){
-  const period=selector.value;
-  // const monthKey=month_key(period);
-  // const entries=getEntries(monthKey);
-  const res=await fetch(`${api}/getMoney?period=${period}`);
-  const data=await res.json();
 
-  // console.log(period,monthKey,entries);
-  dataBody.innerHTML=``;
-  let total=0;
-  const entries=data.entries || [];
-
-  if(entries.length === 0){
-    dataBody.innerHTML=`<tr><td colspan="4" style="text-align:center;">No data found</td></tr>`;
-  }
-  else{
-    entries.forEach(item=>{
-      total += Number(item.amount);
-      const row =document.createElement("tr");
-
-      row.innerHTML=`
-        <td>${item.id}</td>
-        <td>$${Number(item.amount).toFixed(2)}</td>
-        <td>${item.created_at}</td>
-        <td>
-          <div class="btn">
-            <button id="editBtn" onclick="edit(${item.id})">Edit</button>
-            <button id="deleteBtn" onclick="deletE(${item.id})">Delete</button>
-          </div>
-        </td>
-      `;
-
-      dataBody.appendChild(row);
-    });
-  }
-
-  totalText.textContent=`Total (${data.monthKey}): $${data.total.toFixed(2)}`;
-
-}
 
 //ឲ្យ currentId ស្មើទទេរ
 let currentId=null;
@@ -179,25 +153,31 @@ closeBtn.addEventListener("click",()=>{
   updateModal.classList.remove("show");
 });
 
-async function addEntries(){
-  const amount=parseFloat(amountInput.value);
-  if(isNaN(amount) || (amount<=0)){
-    showMsg("Error","Enter number only","#ff0000");
+
+async function addEntries() {
+  const raw = parseFloat(amountInput.value);
+  if (isNaN(raw) || raw <= 0) {
+    showMsg("Error", "Enter number only", "#ff0000");
     return;
   }
 
-  await fetch(`${api}/addMoney`,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json"
-    },
-    body:JSON.stringify({amount})
+  const selectedCurrency = currencySelector.value;
+  let amountToSave = raw;
+
+  if (selectedCurrency === "rupee") {
+    amountToSave = raw / currencies.rupee.rate; // INR -> USD
+  } else if (selectedCurrency === "riel") {
+    amountToSave = raw / currencies.riel.rate;  // KHR -> USD
+  }
+
+  await fetch(`${api}/addMoney/${userId}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amount: amountToSave })
   });
 
-
-
-  amountInput.value="";
-  selector.value="this";
+  amountInput.value = "";
+  selector.value = "this";
   await renderTable();
 }
 
@@ -212,4 +192,186 @@ okayBtn.addEventListener("click",()=>{
   msgModal.classList.remove("show");
 });
 
-renderTable();
+const currencySelector=document.getElementById("currency");
+const filterSelector=document.getElementById("filteR");
+const rates_cache_key="money_monitor_usd_rates";
+const rates_ttl_ms=1000*60*60*6;
+
+
+const currencies={
+  main:{rate:1,symbol:"$",decimals:2},
+  dollar:{rate:1,symbol:"$",decimals:2},
+  riel:{rate:4100,symbol:"៛",decimals:0},
+  rupee:{rate:85,symbol:"₹",decimals:0},
+};
+
+let currentEntries=[];
+let currentMonthKey="";
+
+function applyRate(rates){
+  if(!rates) return;
+  if(typeof rates.INR === "number") currencies.rupee.rate = rates.INR;
+  if(typeof rates.KHR === "number") currencies.riel.rate = rates.KHR;
+}
+
+function loadCachedRate(){
+  try{
+    const raw=localStorage.getItem(rates_cache_key);
+    if(!raw) return false;
+
+    const cached=JSON.parse(raw);
+    applyRate(cached.rates);
+    return Date.now() - cached.savedAt < rates_ttl_ms;
+  }
+  catch{
+    return false;
+  }
+}
+
+async function loadRates(){
+  const isFresh=loadCachedRate();
+  if(isFresh) return;
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/USD");
+    const data = await res.json();
+    if (data && data.result === "success" && data.rates) {
+      applyRate(data.rates);
+      localStorage.setItem(
+        rates_cache_key,
+        JSON.stringify({ savedAt: Date.now(), rates: data.rates })
+      );
+      if (currentEntries.length > 0) drawRows();
+    }
+  } catch (err) {
+    console.log("Using fallback/cached rates:", err);
+  }
+}
+
+function formatCurrency(amount, currencyKey) {
+  const cfg = currencies[currencyKey] || currencies.dollar;
+  const converted = Number(amount) * cfg.rate;
+  return `${cfg.symbol}${converted.toLocaleString(undefined, {
+    minimumFractionDigits: cfg.decimals,
+    maximumFractionDigits: cfg.decimals
+  })}`;
+}
+
+
+async function renderTable() {
+  const period = selector.value;
+  const res = await fetch(`${api}/getMoney/${userId}?period=${period}`);
+  const data = await res.json();
+
+  currentEntries = data.entries || [];
+  currentMonthKey = data.monthKey || "";
+  drawRows();
+}
+
+currencySelector.addEventListener("change", () => {
+  localStorage.setItem(`currency_${userId}`, currencySelector.value);
+  drawRows();
+});
+
+loadRates();
+
+function filterByPeriod(entries, period) {
+  if (selector.value === "last" || period === "byMonth") {
+    return entries;
+  }
+
+  const now = new Date();
+  return entries.filter((item) => {
+    const d = new Date(item.created_at);
+    if (period === "byDay") {
+      return (
+        d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate()
+      );
+    }
+    if (period === "byWeek") {
+      const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+      return diffDays >= 0 && diffDays <= 7;
+    }
+    return true;
+  });
+}
+
+function drawRows() {
+  const period = filterSelector.value; // "main", "byDay", "byWeek", "byMonth"
+  const monthPeriod = selector.value;  // "this", "last", etc.
+  const selectedCurrency = currencySelector.value;
+  const filtered = filterByPeriod(currentEntries, period);
+
+  dataBody.innerHTML = "";
+  let totalUsd = 0;
+
+  const labelMap = {
+    main: "This Month",
+    byDay: "Today",
+    byWeek: "This Week",
+    byMonth: "This Month"
+  };
+
+  const periodLabel =
+    monthPeriod === "last"
+      ? "Last Month"
+      : labelMap[period] || "This Month";
+
+  if (filtered.length === 0) {
+    dataBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No data found</td></tr>`;
+    totalText.textContent = `Total (${periodLabel}): ${formatCurrency(0, selectedCurrency)}`;
+    return;
+  }
+
+  filtered.forEach((item, index) => {
+    const usd = Number(item.amount);
+    totalUsd += usd;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${formatCurrency(usd, selectedCurrency)}</td>
+      <td>${item.created_at}</td>
+      <td>
+        <div class="btn">
+          <button type="button" id="editBtn" onclick="edit(${item.id})">Edit</button>
+          <button type="button" id="deleteBtn" onclick="deletE(${item.id})">Delete</button>
+        </div>
+      </td>
+    `;
+    dataBody.appendChild(row);
+  });
+
+  totalText.textContent = `Total (${periodLabel}): ${formatCurrency(totalUsd, selectedCurrency)}`;
+}
+
+function filterByPeriod(entries, period) {
+  const now = new Date();
+  return entries.filter((item) => {
+    const d = new Date(item.created_at);
+    if (period === "byDay") {
+      return (
+        d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate()
+      );
+    }
+    if (period === "byWeek") {
+      const diffDays = (now - d) / (1000 * 60 * 60 * 24);
+      return diffDays >= 0 && diffDays <= 7;
+    }
+    // default: "byMonth" or "main"
+    return (
+      d.getFullYear() === now.getFullYear() &&
+      d.getMonth() === now.getMonth()
+    );
+  });
+}
+
+const savedCurrency = localStorage.getItem(`currency_${userId}`);
+if (savedCurrency && currencies[savedCurrency]) {
+  currencySelector.value = savedCurrency;
+}
+
+filterSelector.addEventListener("change", drawRows);

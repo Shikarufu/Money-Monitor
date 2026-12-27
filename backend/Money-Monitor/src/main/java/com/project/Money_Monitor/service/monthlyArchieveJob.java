@@ -2,6 +2,7 @@ package com.project.Money_Monitor.service;
 
 import com.project.Money_Monitor.entity.*;
 import com.project.Money_Monitor.repository.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import tools.jackson.databind.ObjectMapper;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -18,6 +19,9 @@ import java.util.List;
 
 @Service
 public class monthlyArchieveJob {
+
+    @Autowired
+    userRepository userRepository;
 
     private final moneyEntryRepository entryRepo;
     private final monthlyArchievedRepository archiveRepo;
@@ -40,15 +44,17 @@ public class monthlyArchieveJob {
     @Scheduled(cron = "0 5 0 1 * *")
     public void archivePreviousMonth() throws IOException {
         String lastMonthKey = YearMonth.now().minusMonths(1).toString();
-        archiveMonthIfNeeded(lastMonthKey);
+        for(users users : userRepository.findAll()){
+            archiveMonthIfNeeded(users.getId(),lastMonthKey);
+        }
     }
 
-    public void archiveMonthIfNeeded(String monthKey) throws IOException {
+    public void archiveMonthIfNeeded(Long userId,String monthKey) throws IOException {
         if (archiveRepo.existsById(monthKey)) {
             return; // already saved to one file
         }
 
-        List<moneyEntry> entries = entryRepo.findByMonthKeyOrderByCreatedAtAsc(monthKey);
+        List<moneyEntry> entries = entryRepo.findByUserIdAndMonthKeyOrderByCreatedAtAsc(userId,monthKey);
         if (entries.isEmpty()) {
             return;
         }
@@ -57,7 +63,7 @@ public class monthlyArchieveJob {
         Path file = archiveDir.resolve("money-monitor-" + monthKey + ".json");
         objectMapper.writerWithDefaultPrettyPrinter().writeValue(file.toFile(), entries);
 
-        BigDecimal total = entryRepo.sumAmountByMonthKey(monthKey);
+        BigDecimal total = entryRepo.sumAmountByUserIdAndMonthKey(userId,monthKey);
 
         monthlyArchieve record = new monthlyArchieve();
         record.setMonthKey(monthKey);

@@ -41,7 +41,7 @@ signIn.addEventListener("click",async()=>{
     headMsg.style.color=color;
     isLogin=status;
   }
-
+  
   try{
     const response=await fetch("http://localhost:8082/api/users/login",{
       method:"POST",
@@ -53,8 +53,9 @@ signIn.addEventListener("click",async()=>{
 
     const data=await response.json();
     if(response.ok){
-      showMsg("Success","Welcome!","#52FF5D",true);
+      showMsg("Success",`Welcome back ${data.name}`,"#52FF5D",true);
       localStorage.setItem("id",data.id);
+      localStorage.setItem("userId",data.id);
     }
     if(!response.ok){
       showMsg("Error",data.msg,"#ff0000",false);
