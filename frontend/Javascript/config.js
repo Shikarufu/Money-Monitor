@@ -1,0 +1,1 @@
+const api_key="money-monitor-backend-service-production.up.railway.app/api";
