@@ -212,6 +212,8 @@ button{
   font-size: .9rem;
   border: 1px solid #8cff00;
   cursor: pointer;
+  color: #000000;
+  -webkit-text-fill-color: #000000;
 
   appearance: none;
   /* for safari and chrome */
