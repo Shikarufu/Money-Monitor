@@ -110,10 +110,34 @@ saveBtn.addEventListener("click",async()=>{
   }).then(({ok,d})=>{
     if(ok){
       showMsg("Success",d.msg,"#52FF5D");
+      editProfileModal.classList.remove("show");
+      renderInfo();
     }
   })
 
 });
+
+async function renderInfo(){
+
+  fetch(`${api_key}/users/${id}`,{
+    method:"GET",
+    headers:{
+      "Content-Type":"application/json"
+    }
+  }).then(async r=>{
+    return r.json().then(d=>({ok:r.ok,d}));
+  }).then(({ok,d})=>{
+    if(ok){
+      userName.forEach((el) => {
+        el.textContent = d.name.charAt(0).toUpperCase();
+      });
+
+      userName.textContent=d.name;
+      editName.textContent=d.name;
+      editProfileModal.classList.remove("show");
+    }
+  })
+}
 
 
 window.addEventListener("DOMContentLoaded", async (e) => {
