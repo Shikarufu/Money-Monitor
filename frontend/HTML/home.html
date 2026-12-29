@@ -55,7 +55,7 @@
             </div>
 
             <div class="profile">
-              <div id="avatar"><span id="userIconName"></span></div>
+              <div id="avatar"><span id="userIconName" class="userName"></span></div>
               <div class="dropdown" id="dropdown">
                 <div class="row">
                   <a href="" id="profile">
@@ -142,7 +142,7 @@
         </button>
 
         <div class="modalAvatar">
-          <span id="userIconNamE"></span>
+          <span  class="userName"></span>
         </div>
 
         <h2 class="modalTitle">My Profile</h2>
@@ -167,6 +167,52 @@
         </div>
 
         <button class="closeModal" id="CloseBtn">Close</button>
+      </div>
+    </div>
+
+    <!-- edit profile modal -->
+    <div class="profilemodal" id="editProfileModal">
+      <div class="modalcard">
+        <button class="closeModal" id="closeModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-avatar">
+          <span  class="userName" id="editInfo"></span>
+          <span class="avatarEditBadge">
+            <i class="fa-regular fa-pen-to-square"></i>
+          </span>
+        </div>
+
+        <h2 class="modalTitle">Edit Profile</h2>
+        <p class="modalSubtitle">Update your personal detail</p>
+
+        <form action="" id="editProfileForm">
+          <div class="modalInfo">
+            <!-- name -->
+            <label for="" class="inputBox">
+              <i class="fa-regular fa-user info-icon blue-icon"></i>
+              <div class="infoTexT">
+                <span class="infoLabeL">Fullname</span>
+                <input type="text" id="editName" class="modalInput"  placeholder="Enter your new name">
+              </div>
+            </label>
+
+            <!-- email -->
+            <label for="" class="inputBox">
+              <i class="fa-regular fa-envelope info-icon amber-icon"></i>
+              <div class="infoTexT">
+                <span class="infoLabeL">Email Address</span>
+                <input type="text" id="editMail" class="modalInput"  placeholder="Enter your new email">
+              </div>
+            </label>
+          </div>
+        </form>
+
+        <div class="btn-row">
+          <button class="closeModal" id="CloseBtn">Close</button>
+          <button  id="saveBtn">Save changes</button>
+        </div>
       </div>
     </div>
   </body>

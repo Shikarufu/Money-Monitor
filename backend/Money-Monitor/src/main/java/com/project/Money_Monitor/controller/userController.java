@@ -100,4 +100,25 @@ public class userController {
         return ResponseEntity.ok(user.get());
     }
 
+//    update detail
+    @PutMapping("{id}")
+    public ResponseEntity<?> updateProfile(@PathVariable Long id,@RequestBody users users){
+        Optional<users> u=userRepository.findById(id);
+        if(u.isEmpty()){
+            return ResponseEntity.badRequest().body(Map.of("msg","Id not found!"));
+        }
+
+        users thisIsObj=u.get();
+        if((users.getName() != null) && (!users.getName().isBlank())){
+            thisIsObj.setName(users.getName());
+        }
+
+        if((users.getEmail() != null) && (!users.getEmail().isBlank())){
+            thisIsObj.setEmail(users.getEmail());
+        }
+
+        userRepository.save(thisIsObj);
+        return ResponseEntity.ok().body(Map.of("msg","Updated success"));
+    }
+
 }

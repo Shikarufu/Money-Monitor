@@ -527,6 +527,7 @@ tbody tr td {
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
   border: none;
   background: #f1f5f9;
   transition: background 0.2s ease;
@@ -540,7 +541,8 @@ tbody tr td {
   color: black;
 }
 
-.modalAvatar {
+.modalAvatar,
+.modal-avatar {
   width: 72px;
   height: 72px;
   margin: 0 auto 16px;
@@ -628,8 +630,87 @@ tbody tr td {
   cursor: pointer;
 }
 
-.modalcard #CloseBtn:hover {
+.modalcard #CloseBtn:hover,
+.modalcard #saveBtn:hover {
   transform: translateY(-3px);
+}
+
+
+/* edit modal */
+.modal-avatar{
+  position:relative;
+}
+
+.avatarEditBadge{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+}
+
+.inputBox{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: text;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputBox:focus-within{
+  border-color: #2bc49a;
+  box-shadow: 0 0 0 3px rgba(43, 196, 154, 0.15);
+}
+
+.inputBox .infoTexT{
+  flex:1;
+}
+
+.modalInput{
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  padding: 0;
+  font-family: inherit;
+}
+
+.btn-row{
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-row #CloseBtn{
+  width: 50%;
+  
+}
+
+.btn-row #saveBtn{
+  width: 50%;
+  font-size: 1rem;
+  padding: 0.3rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-weight: 700;
+  background: #1ab624;
+  transition: 0.2s ease;
+  cursor: pointer;
 }
 
 @media screen and (max-width: 966px) {
@@ -656,7 +737,8 @@ tbody tr td {
   .top .profile #avatar:hover,
   .top .profile .dropdown .row #logOut:hover,
   .modalcard #closeModal:hover,
-  .modalcard #CloseBtn:hover {
+  .modalcard #CloseBtn:hover,
+  .modalCard #saveBtn:hover {
     transform: none;
   }
 

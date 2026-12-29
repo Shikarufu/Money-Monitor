@@ -1,48 +1,57 @@
-const addBtn=document.getElementById("addBtn"),
-      dataBody=document.getElementById("dataBody"),
-      amountInput=document.getElementById("amount"),
-      selector=document.getElementById("selecT"),
-      totalText=document.getElementById("total"),
-      msgModal=document.getElementById("msgModal"),
-      headMsg=document.getElementById("headMsg"),
-      subMsg=document.getElementById("subMsg"),
-      okayBtn=document.getElementById("okayBtn"),
-      updateModal=document.getElementById("updateModal"),
-      updateBtn=document.getElementById("updateBtn"),
-      updateAmount=document.getElementById("updateAmount"),
-      closeBtn=document.getElementById("closeBtn"),
-      avatar=document.getElementById("avatar"),
-      dropdown=document.getElementById("dropdown"),
-      userIconName=document.getElementById("userIconName"),
-      username=document.getElementById("userName"),
-      usermail=document.getElementById("userMail"),
-      logOut=document.getElementById("logOut"),
-      profile=document.getElementById("profile"),
-      profilemodal=document.getElementById("profilemodal"),
-      userIconNamE=document.getElementById("userIconNamE");
+const addBtn = document.getElementById("addBtn"),
+  dataBody = document.getElementById("dataBody"),
+  amountInput = document.getElementById("amount"),
+  selector = document.getElementById("selecT"),
+  totalText = document.getElementById("total"),
+  msgModal = document.getElementById("msgModal"),
+  headMsg = document.getElementById("headMsg"),
+  subMsg = document.getElementById("subMsg"),
+  okayBtn = document.getElementById("okayBtn"),
+  updateModal = document.getElementById("updateModal"),
+  updateBtn = document.getElementById("updateBtn"),
+  updateAmount = document.getElementById("updateAmount"),
+  closeBtn = document.getElementById("closeBtn"),
+  avatar = document.getElementById("avatar"),
+  dropdown = document.getElementById("dropdown"),
+  userIconName = document.getElementById("userIconName"),
+  username = document.getElementById("userName"),
+  usermail = document.getElementById("userMail"),
+  logOut = document.getElementById("logOut"),
+  profile = document.getElementById("profile"),
+  profilemodal = document.getElementById("profilemodal"),
+  editProfileModal = document.getElementById("editProfileModal"),
+  editProfile = document.getElementById("editProfile"),
+  editName=document.getElementById("editName"),
+  editMail=document.getElementById("editMail"),
+  saveBtn=document.getElementById("saveBtn");
 
-const closeModal=document.querySelectorAll(".closeModal");
-
+const closeModal = document.querySelectorAll(".closeModal"),
+  userName = document.querySelectorAll(".userName");
 
 // getMonth() return as index
 // if we take getMonth() -1 means 11-1=1 so it is november
 
-
-
-profile.addEventListener("click",(e)=>{
+profile.addEventListener("click", (e) => {
   e.preventDefault();
   dropdown.classList.remove("show");
   profilemodal.classList.add("show");
 });
 
-closeModal.forEach((btn)=>{
-  btn.addEventListener("click",(e)=>{
+editProfile.addEventListener("click", (e) => {
+  e.preventDefault();
+  dropdown.classList.remove("show");
+  editProfileModal.classList.add("show");
+});
+
+closeModal.forEach((btn) => {
+  btn.addEventListener("click", (e) => {
     e.preventDefault();
     profilemodal.classList.remove("show");
+    editProfileModal.classList.remove("show");
   });
-})
+});
 
-avatar.addEventListener("click",()=>{
+avatar.addEventListener("click", () => {
   dropdown.classList.add("show");
 });
 
@@ -56,148 +65,175 @@ document.addEventListener("click", (e) => {
   }
 });
 
+const id = localStorage.getItem("id");
+const userId = localStorage.getItem("userId");
 
-const id=localStorage.getItem("id");
-const userId=localStorage.getItem("userId");
-
-if(id){
+if (id) {
   fetch(`${api_key}/users/${id}`)
-  .then(async r=>{
-    return r.json().then(d=>({ok:r.ok,d}));
-  })
-  .then(({ok,d})=>{
-    if(ok){
-      avatar.style.display='block';
-      userIconName.textContent=`${d.name.charAt(0).toUpperCase()}`;
-      userIconNamE.textContent=`${d.name.charAt(0).toUpperCase()}`;
-      username.textContent=d.name;
-      usermail.textContent=d.email;
-      renderTable();
-    }
-  });
+    .then(async (r) => {
+      return r.json().then((d) => ({ ok: r.ok, d }));
+    })
+    .then(({ ok, d }) => {
+      if (ok) {
+        avatar.style.display = "block";
+        // userName.textContent=`${d.name.charAt(0).toUpperCase()}`;
+        // userIconNamE.textContent=`${d.name.charAt(0).toUpperCase()}`;
+        const initial = d.name.charAt(0).toUpperCase();
+
+        userName.forEach((el) => {
+          el.textContent = initial;
+        });
+        username.textContent = d.name;
+        usermail.textContent = d.email;
+
+        editName.value=d.name;
+        editMail.value=d.email;
+        renderTable();
+      }
+    });
 }
 
-window.addEventListener("DOMContentLoaded",async(e)=>{
-  e.preventDefault();
-  const id=localStorage.getItem("id");
-
-  if(!id){
-    e.preventDefault();
-    
-    document.body.classList.add("fade-out");
-    setTimeout(()=>{
-      window.location.href="../../index.html";
-    },500);
+saveBtn.addEventListener("click",async()=>{
+  const updateProfile={
+    name:editName.value,
+    email:editMail.value,
   }
 
-  try{
-    const response=await fetch(`${api_key}/users/${id}`);
-    if(response.ok){
-      // const user=await response.json();
-      // showMsg("Success",`Welcome back ${user.name}`,"#52FF5D");
-    }
-  }catch(err){
-    showMsg("Error","Server is offline","#ff0000");
-  }
-
-});
-
-logOut.addEventListener("click",(e)=>{
-  localStorage.removeItem("userId");
-  localStorage.removeItem("id");
-  e.preventDefault();
-  document.body.classList.add("fade-out");
-  setTimeout(()=>{
-    window.location.href="../../index.html";
-  },500);
-});
-
-function showMsg(title,subTitle,color){
-  msgModal.classList.add("show");
-  headMsg.textContent=title;
-  subMsg.textContent=subTitle;
-  headMsg.style.color=color;
-}
-
-function month_key(period){
-  const now=new Date();
-  const target=period === "last" ? new Date(now.getFullYear(),now.getMonth()-1,1) : now;
-
-  const year=target.getFullYear();
-  const month=String(target.getMonth()+1).padStart(2,"0");
-  return `${year}-${month}`;
-}
-
-function getEntries(monthKey){
-  const raw=localStorage.getItem(`money_${monthKey}`);
-
-  return raw ? JSON.parse(raw):[];
-}
-
-function saveEntries(monthKey,entries){
-  localStorage.setItem(`money_${monthKey}`,JSON.stringify(entries));
-}
-
-
-
-//ឲ្យ currentId ស្មើទទេរ
-let currentId=null;
-
-function deletE(id){
-  fetch(`${api}/${id}`,{
-    method:"DELETE"
-  })
-  .then(async r=>{
-    return r.json().then(d=>({ok:r.ok,d}));
-  })
-  .then(({ok,d})=>{
-    if(ok){
-      showMsg("Success",d.msg,"#52FF5D");
-      renderTable();
-    }
-  })
-}
-
-function edit(id){
-  fetch(`${api_key}/money/${id}`)
-  .then(r=>r.json())
-  .then(data=>{
-    currentId=data.id;
-    updateAmount.value=data.amount;
-    updateModal.classList.add("show");
-  });
-}
-
-
-updateBtn.addEventListener("click",()=>{
-
-  const updateAmounT={
-    amount:updateAmount.value,
-  }
-
-  fetch(`${api_key}/money/${currentId}`,{
+  fetch(`${api_key}/users/${id}`,{
     method:"PUT",
     headers:{
       "Content-Type":"application/json"
     },
-    body:JSON.stringify(updateAmounT)
-  })
-  .then(async r=>{
-    return r.json().then(data=>({ok:r.ok,data}));
-  })
-  .then(({ok,data})=>{
+    body:JSON.stringify(updateProfile)
+  }).then(async r=>{
+    return r.json().then(d=>({ok:r.ok,d}));
+  }).then(({ok,d})=>{
     if(ok){
-      showMsg("Success",data.msg,"#52FF5D");
-      updateModal.classList.remove("show");
-      renderTable();
+      showMsg("Success",d.msg,"#52FF5D");
     }
   })
+
 });
 
-closeBtn.addEventListener("click",()=>{
+
+window.addEventListener("DOMContentLoaded", async (e) => {
+  e.preventDefault();
+  const id = localStorage.getItem("id");
+
+  if (!id) {
+    e.preventDefault();
+
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+      window.location.href = "../../index.html";
+    }, 500);
+  }
+
+  try {
+    const response = await fetch(`${api_key}/users/${id}`);
+    if (response.ok) {
+      // const user=await response.json();
+      // showMsg("Success",`Welcome back ${user.name}`,"#52FF5D");
+    }
+  } catch (err) {
+    showMsg("Error", "Server is offline", "#ff0000");
+  }
+});
+
+logOut.addEventListener("click", (e) => {
+  localStorage.removeItem("userId");
+  localStorage.removeItem("id");
+  e.preventDefault();
+  document.body.classList.add("fade-out");
+  setTimeout(() => {
+    window.location.href = "../../index.html";
+  }, 500);
+});
+
+function showMsg(title, subTitle, color) {
+  msgModal.classList.add("show");
+  headMsg.textContent = title;
+  subMsg.textContent = subTitle;
+  headMsg.style.color = color;
+}
+
+function month_key(period) {
+  const now = new Date();
+  const target =
+    period === "last"
+      ? new Date(now.getFullYear(), now.getMonth() - 1, 1)
+      : now;
+
+  const year = target.getFullYear();
+  const month = String(target.getMonth() + 1).padStart(2, "0");
+  return `${year}-${month}`;
+}
+
+function getEntries(monthKey) {
+  const raw = localStorage.getItem(`money_${monthKey}`);
+
+  return raw ? JSON.parse(raw) : [];
+}
+
+function saveEntries(monthKey, entries) {
+  localStorage.setItem(`money_${monthKey}`, JSON.stringify(entries));
+}
+
+//ឲ្យ currentId ស្មើទទេរ
+let currentId = null;
+
+function deletE(id) {
+  fetch(`${api_key}/money/${id}`, {
+    method: "DELETE",
+  })
+    .then(async (r) => {
+      return r.json().then((d) => ({ ok: r.ok, d }));
+    })
+    .then(({ ok, d }) => {
+      if (ok) {
+        showMsg("Success", d.msg, "#52FF5D");
+        renderTable();
+      }
+    });
+}
+
+function edit(id) {
+  fetch(`${api_key}/money/${id}`)
+    .then((r) => r.json())
+    .then((data) => {
+      currentId = data.id;
+      updateAmount.value = data.amount;
+      updateModal.classList.add("show");
+    });
+}
+
+updateBtn.addEventListener("click", () => {
+  const updateAmounT = {
+    amount: updateAmount.value,
+  };
+
+  fetch(`${api_key}/money/${currentId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(updateAmounT),
+  })
+    .then(async (r) => {
+      return r.json().then((data) => ({ ok: r.ok, data }));
+    })
+    .then(({ ok, data }) => {
+      if (ok) {
+        showMsg("Success", data.msg, "#52FF5D");
+        updateModal.classList.remove("show");
+        renderTable();
+      }
+    });
+});
+
+closeBtn.addEventListener("click", () => {
   updateModal.classList.remove("show");
 });
-
 
 async function addEntries() {
   const raw = parseFloat(amountInput.value);
@@ -212,13 +248,13 @@ async function addEntries() {
   if (selectedCurrency === "rupee") {
     amountToSave = raw / currencies.rupee.rate; // INR -> USD
   } else if (selectedCurrency === "riel") {
-    amountToSave = raw / currencies.riel.rate;  // KHR -> USD
+    amountToSave = raw / currencies.riel.rate; // KHR -> USD
   }
 
   await fetch(`${api_key}/money/addMoney/${userId}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ amount: amountToSave })
+    body: JSON.stringify({ amount: amountToSave }),
   });
 
   amountInput.value = "";
@@ -226,56 +262,53 @@ async function addEntries() {
   await renderTable();
 }
 
-addBtn.addEventListener("click",addEntries);
-amountInput.addEventListener("input",(e)=>{
-  if(e.key === "Enter") console.log("Hello");
+addBtn.addEventListener("click", addEntries);
+amountInput.addEventListener("input", (e) => {
+  if (e.key === "Enter") console.log("Hello");
 });
-selector.addEventListener("change",renderTable);
+selector.addEventListener("change", renderTable);
 
-
-okayBtn.addEventListener("click",()=>{
+okayBtn.addEventListener("click", () => {
   msgModal.classList.remove("show");
 });
 
-const currencySelector=document.getElementById("currency");
-const filterSelector=document.getElementById("filteR");
-const rates_cache_key="money_monitor_usd_rates";
-const rates_ttl_ms=1000*60*60*6;
+const currencySelector = document.getElementById("currency");
+const filterSelector = document.getElementById("filteR");
+const rates_cache_key = "money_monitor_usd_rates";
+const rates_ttl_ms = 1000 * 60 * 60 * 6;
 
-
-const currencies={
-  main:{rate:1,symbol:"$",decimals:2},
-  dollar:{rate:1,symbol:"$",decimals:2},
-  riel:{rate:4100,symbol:"៛",decimals:0},
-  rupee:{rate:85,symbol:"₹",decimals:0},
+const currencies = {
+  main: { rate: 1, symbol: "$", decimals: 2 },
+  dollar: { rate: 1, symbol: "$", decimals: 2 },
+  riel: { rate: 4100, symbol: "៛", decimals: 0 },
+  rupee: { rate: 85, symbol: "₹", decimals: 0 },
 };
 
-let currentEntries=[];
-let currentMonthKey="";
+let currentEntries = [];
+let currentMonthKey = "";
 
-function applyRate(rates){
-  if(!rates) return;
-  if(typeof rates.INR === "number") currencies.rupee.rate = rates.INR;
-  if(typeof rates.KHR === "number") currencies.riel.rate = rates.KHR;
+function applyRate(rates) {
+  if (!rates) return;
+  if (typeof rates.INR === "number") currencies.rupee.rate = rates.INR;
+  if (typeof rates.KHR === "number") currencies.riel.rate = rates.KHR;
 }
 
-function loadCachedRate(){
-  try{
-    const raw=localStorage.getItem(rates_cache_key);
-    if(!raw) return false;
+function loadCachedRate() {
+  try {
+    const raw = localStorage.getItem(rates_cache_key);
+    if (!raw) return false;
 
-    const cached=JSON.parse(raw);
+    const cached = JSON.parse(raw);
     applyRate(cached.rates);
     return Date.now() - cached.savedAt < rates_ttl_ms;
-  }
-  catch{
+  } catch {
     return false;
   }
 }
 
-async function loadRates(){
-  const isFresh=loadCachedRate();
-  if(isFresh) return;
+async function loadRates() {
+  const isFresh = loadCachedRate();
+  if (isFresh) return;
   try {
     const res = await fetch("https://open.er-api.com/v6/latest/USD");
     const data = await res.json();
@@ -283,12 +316,12 @@ async function loadRates(){
       applyRate(data.rates);
       localStorage.setItem(
         rates_cache_key,
-        JSON.stringify({ savedAt: Date.now(), rates: data.rates })
+        JSON.stringify({ savedAt: Date.now(), rates: data.rates }),
       );
       if (currentEntries.length > 0) drawRows();
     }
   } catch (err) {
-    showMsg("Error",`Using fallback/cached rates: ${err}`,"#ff0000");
+    showMsg("Error", `Using fallback/cached rates: ${err}`, "#ff0000");
   }
 }
 
@@ -297,14 +330,15 @@ function formatCurrency(amount, currencyKey) {
   const converted = Number(amount) * cfg.rate;
   return `${cfg.symbol}${converted.toLocaleString(undefined, {
     minimumFractionDigits: cfg.decimals,
-    maximumFractionDigits: cfg.decimals
+    maximumFractionDigits: cfg.decimals,
   })}`;
 }
 
-
 async function renderTable() {
   const period = selector.value;
-  const res = await fetch(`${api_key}/money/getMoney/${userId}?period=${period}`);
+  const res = await fetch(
+    `${api_key}/money/getMoney/${userId}?period=${period}`,
+  );
   const data = await res.json();
 
   currentEntries = data.entries || [];
@@ -344,7 +378,7 @@ function filterByPeriod(entries, period) {
 
 function drawRows() {
   const period = filterSelector.value; // "main", "byDay", "byWeek", "byMonth"
-  const monthPeriod = selector.value;  // "this", "last", etc.
+  const monthPeriod = selector.value; // "this", "last", etc.
   const selectedCurrency = currencySelector.value;
   const filtered = filterByPeriod(currentEntries, period);
 
@@ -355,13 +389,11 @@ function drawRows() {
     main: "This Month",
     byDay: "Today",
     byWeek: "This Week",
-    byMonth: "This Month"
+    byMonth: "This Month",
   };
 
   const periodLabel =
-    monthPeriod === "last"
-      ? "Last Month"
-      : labelMap[period] || "This Month";
+    monthPeriod === "last" ? "Last Month" : labelMap[period] || "This Month";
 
   if (filtered.length === 0) {
     dataBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No data found</td></tr>`;
@@ -408,8 +440,7 @@ function filterByPeriod(entries, period) {
     }
     // default: "byMonth" or "main"
     return (
-      d.getFullYear() === now.getFullYear() &&
-      d.getMonth() === now.getMonth()
+      d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()
     );
   });
 }
