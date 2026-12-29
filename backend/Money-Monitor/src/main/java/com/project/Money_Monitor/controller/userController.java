@@ -6,6 +6,7 @@ import com.project.Money_Monitor.repository.userRepository;
 import com.project.Money_Monitor.entity.users;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.swing.text.html.Option;
@@ -18,6 +19,8 @@ import java.util.Optional;
 public class userController {
     @Autowired
     userRepository userRepository;
+    @Autowired
+    PasswordEncoder passwordEncoder;
 //    create user account
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody users user){
@@ -50,6 +53,8 @@ public class userController {
         if(pw.length() < 8){
             return ResponseEntity.badRequest().body(Map.of("msg","Needs "+(8-pw.length())+" characters more"));
         }
+
+        user.setPassword(passwordEncoder.encode(pw));
 
         userRepository.save(user);
         return ResponseEntity.ok().body(Map.of("msg","Sign up successful!"));
@@ -84,7 +89,11 @@ public class userController {
             return ResponseEntity.status(404).body(Map.of("msg","Email not found"));
         }
 
-        if(!user.get().getPassword().equals(lr.getPassword())){
+//        if(!user.get().getPassword().equals(lr.getPassword())){
+//            return ResponseEntity.status(401).body(Map.of("msg","Incorrect Password"));
+//        }
+
+        if(!passwordEncoder.matches(lr.getPassword(),user.get().getPassword())){
             return ResponseEntity.status(401).body(Map.of("msg","Incorrect Password"));
         }
 
