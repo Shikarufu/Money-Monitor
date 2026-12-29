@@ -14,14 +14,33 @@ const addBtn=document.getElementById("addBtn"),
       avatar=document.getElementById("avatar"),
       dropdown=document.getElementById("dropdown"),
       userIconName=document.getElementById("userIconName"),
-      username=document.getElementById("username"),
-      usermail=document.getElementById("usermail"),
-      logOut=document.getElementById("logOut");
+      username=document.getElementById("userName"),
+      usermail=document.getElementById("userMail"),
+      logOut=document.getElementById("logOut"),
+      profile=document.getElementById("profile"),
+      profilemodal=document.getElementById("profilemodal"),
+      userIconNamE=document.getElementById("userIconNamE");
+
+const closeModal=document.querySelectorAll(".closeModal");
 
 
 // getMonth() return as index
 // if we take getMonth() -1 means 11-1=1 so it is november
 
+
+
+profile.addEventListener("click",(e)=>{
+  e.preventDefault();
+  dropdown.classList.remove("show");
+  profilemodal.classList.add("show");
+});
+
+closeModal.forEach((btn)=>{
+  btn.addEventListener("click",(e)=>{
+    e.preventDefault();
+    profilemodal.classList.remove("show");
+  });
+})
 
 avatar.addEventListener("click",()=>{
   dropdown.classList.add("show");
@@ -50,6 +69,7 @@ if(id){
     if(ok){
       avatar.style.display='block';
       userIconName.textContent=`${d.name.charAt(0).toUpperCase()}`;
+      userIconNamE.textContent=`${d.name.charAt(0).toUpperCase()}`;
       username.textContent=d.name;
       usermail.textContent=d.email;
       renderTable();

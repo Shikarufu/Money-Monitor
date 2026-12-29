@@ -1,27 +1,27 @@
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   /* border:1px solid lightgreen; */
 }
 
-body{
+body {
   font-family: "Dosis", sans-serif;
   background: #004643;
 }
 
-body.fade-out{
-  opacity:0;
+body.fade-out {
+  opacity: 0;
 }
 
-.contain{
+.contain {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 90vh;
 }
 
-.container{
+.container {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -29,73 +29,73 @@ body.fade-out{
   align-items: center;
 }
 
-.container h2{
+.container h2 {
   font-size: 4rem;
   color: #fffffe;
 }
 
-.contain h2 span{
+.contain h2 span {
   color: #f9bc60;
 }
 
-.box{
+.box {
   background: seashell;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   padding: 1rem;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.671);
   width: 50%;
 }
 
-.box input{
-  padding: .7rem;
+.box input {
+  padding: 0.7rem;
   background: #c2ffb4;
   border-style: none;
   margin-top: 1rem;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   width: 90%;
 }
 
-.box input:focus{
+.box input:focus {
   outline: none;
 }
 
-.box button{
-  padding: .4rem;
-  border-radius: .5rem;
+.box button {
+  padding: 0.4rem;
+  border-radius: 0.5rem;
   border-style: none;
   background: #f9bc60;
-  margin-left: .4rem;
-  transition:.3s ease;
-  cursor:pointer;
+  margin-left: 0.4rem;
+  transition: 0.3s ease;
+  cursor: pointer;
   width: 8%;
   font-weight: 700;
 }
-button{
+button {
   color: black;
 }
 
-.box button:hover{
+.box button:hover {
   transform: translateY(-3px);
 }
 
-.chooser{
+.chooser {
   display: flex;
   justify-content: space-between;
   width: 70%;
   gap: 1rem;
 }
 
-.top{
+.top {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
 }
 
-.top .profile{
+.top .profile {
   position: relative;
 }
 
-.top .profile #avatar{
+.top .profile #avatar {
   background: #26cc9d;
   width: 45px;
   height: 45px;
@@ -103,34 +103,33 @@ button{
   text-align: center;
   border-radius: 100%;
   font-weight: bold;
-  transition: .2s ease;
+  transition: 0.2s ease;
   cursor: pointer;
   display: none;
 }
 
-.top .profile #avatar:hover{
+.top .profile #avatar:hover {
   transform: translateX(-5px);
 }
 
-
-
-.top .profile .dropdown{
+.top .profile .dropdown {
   position: absolute;
   background: #38ffe8;
   top: -20px;
   left: 65px;
   padding: 1rem;
-  width: fit-content;
+  width: 200px;
   height: fit-content;
   box-shadow: 0 0 10px rgba(56, 255, 232, 0.701);
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   display: none;
+  z-index: 99999;
 }
 
-.top .profile .dropdown.show{
+.top .profile .dropdown.show {
   display: block;
   transform-origin: left center;
-  animation: ikou .3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ikou 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ikou {
@@ -144,29 +143,41 @@ button{
   }
 }
 
-.top .profile .dropdown .row{
+.top .profile .dropdown .row {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.top .profile .dropdown .row span{
+.top .profile .dropdown .row span {
   font-weight: bold;
 }
 
-.top .profile .dropdown .row #logOut{
-  background: red;
-  width: 100%;
-  transition: 8s ease;
+.divider {
+  height: 1px;
+  background-color: #f1f5f9;
+  margin: 2px 0;
 }
 
-.top .profile .dropdown .row #logOut:hover{
-  transform: rotate(360deg) scale(1.2) translateY(-5px);
+.top .profile .dropdown .row a,
+.top .profile .dropdown .row #logOut {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  color: black;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.top .profile .dropdown .row a:hover {
+  transform: scale(1.1);
 }
 
 .selector,
 .currency,
-.filter{
+.filter {
   width: 150px;
   position: relative;
 }
@@ -176,8 +187,8 @@ button{
 .currency::before,
 .currency::after,
 .filter::before,
-.filter::after{
-  --size:0.3rem;
+.filter::after {
+  --size: 0.3rem;
   position: absolute;
   content: "";
   right: 1rem;
@@ -204,12 +215,12 @@ button{
 
 .selector select,
 .currency select,
-.filter select{
-  padding: .5rem;
-  border-radius: .5rem;
+.filter select {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   background: #b1efff;
   width: 100%;
-  font-size: .9rem;
+  font-size: 0.9rem;
   border: 1px solid #8cff00;
   cursor: pointer;
   color: #000000;
@@ -221,9 +232,8 @@ button{
   /* for firefox */
   -moz-appearance: none;
 
-  transform: all .3s ease;
+  transform: all 0.3s ease;
 }
-
 
 .selector select option,
 .currency select option,
@@ -238,7 +248,7 @@ button{
 
 .selector select option:hover,
 .currency select option:hover,
-.filter select option:hover{
+.filter select option:hover {
   background: #38ffe8;
 }
 
@@ -248,45 +258,43 @@ button{
   color: #ed0da2;
 }
 
-.dataFlow{
+.dataFlow {
   margin-top: 1rem;
 }
 
-.dataFlow table{
+.dataFlow table {
   width: 100%;
   border-collapse: collapse;
   /* margin-top: 1rem; */
 }
 
-.dataBody{
+.dataBody {
   width: 100%;
 }
 
-table{
+table {
   table-layout: fixed;
 }
 
-.content{
+.content {
   margin-top: 2rem;
   max-height: 300px;
   overflow-y: auto;
   position: relative;
   border-spacing: 0;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.718);
-  border-radius: .5rem;
-
+  border-radius: 0.5rem;
 }
 
-table thead th{
+table thead th {
   background: #26cc9d;
   position: sticky;
   top: 0;
-  padding: .5rem;
+  padding: 0.5rem;
 }
 
-
-.msgModal{
-  position:fixed;
+.msgModal {
+  position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
@@ -296,20 +304,20 @@ table thead th{
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all .3s ease;
+  transition: all 0.3s ease;
 }
 
-.msgModal.show{
+.msgModal.show {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.modalContent{
+.modalContent {
   background: #26cc9d;
   width: 20%;
   text-align: center;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   padding: 1rem;
   height: fit-content;
   box-shadow: 0 0 100px rgba(78, 255, 205, 0.701);
@@ -319,22 +327,22 @@ table thead th{
     opacity 0.3s ease;
 }
 
-.msgModal.show .modalContent{
+.msgModal.show .modalContent {
   transform: scale(1);
 }
 
-.modalContent h2{
+.modalContent h2 {
   font-size: 2.5rem;
 }
 
-.modalContent p{
+.modalContent p {
   font-size: 1.5rem;
-  margin-bottom: .5rem;
+  margin-bottom: 0.5rem;
 }
 
-.modalContent #okayBtn{
-  padding: .5rem;
-  border-radius: .5rem;
+.modalContent #okayBtn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   background: #f9bc60;
   color: black;
   font-weight: 700;
@@ -342,16 +350,16 @@ table thead th{
   width: 30%;
   font-size: 1rem;
   cursor: pointer;
-  margin-bottom: .5rem;
-  transition: .3s ease;
+  margin-bottom: 0.5rem;
+  transition: 0.3s ease;
 }
 
-.modalContent #okayBtn:hover{
+.modalContent #okayBtn:hover {
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
   transform: translateY(-3px);
 }
 
-.updateModal{
+.updateModal {
   position: fixed;
   inset: 0;
   display: flex;
@@ -361,20 +369,20 @@ table thead th{
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transition: all .3 ease;
+  transition: all 0.3 ease;
 }
 
-.updateModal.show{
+.updateModal.show {
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
 }
 
-.updateModalContent{
+.updateModalContent {
   background: #26cc9d;
   width: 30%;
   padding: 1rem;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   box-shadow: 0 0 100px rgba(78, 255, 205, 0.701);
   transform: scale(0.5);
   transition:
@@ -382,73 +390,72 @@ table thead th{
     opacity 0.3s ease;
 }
 
-.updateModal.show .updateModalContent{
+.updateModal.show .updateModalContent {
   transform: scale(1);
 }
 
-.text{
+.text {
   margin-bottom: 1rem;
   display: flex;
   justify-content: space-between;
 }
 
-.text #closeBtn{
-  position:fixed;
+.text #closeBtn {
+  position: fixed;
   top: -30%;
   left: 99%;
-  padding: .5rem;
+  padding: 0.5rem;
   width: 35px;
   height: 35px;
   border-radius: 100%;
   border-style: none;
   background: red;
   box-shadow: 0 0 10px rgba(255, 17, 17, 0.833);
-  transition: .3s ease;
+  transition: 0.3s ease;
   cursor: pointer;
 }
 
-.text #closeBtn:hover{
+.text #closeBtn:hover {
   box-shadow: 0 0 30px rgba(255, 17, 17, 0.833);
   transform: translateY(-3px);
 }
 
-.updateModalContent input{
+.updateModalContent input {
   width: 80%;
-  padding: .5rem;
-  border-radius: .5rem;
-  border-style: none; 
-  
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border-style: none;
 }
 
-.updateModalContent input:focus{
+.updateModalContent input:focus {
   outline: none;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
-.updateModalContent #updateBtn{
-  padding: .5rem;
-  border-radius: .5rem;
+.updateModalContent #updateBtn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   background: #f9bc60;
   color: black;
   font-weight: 700;
   border-style: none;
   width: 15%;
   cursor: pointer;
-  margin-bottom: .5rem;
-  transition: .3s ease;
+  margin-bottom: 0.5rem;
+  transition: 0.3s ease;
   margin-left: 1rem;
 }
 
-.updateModalContent #updateBtn:hover{
+.updateModalContent #updateBtn:hover {
   transform: translateY(-3px);
 }
 
-tbody tr td{
+tbody tr td {
   text-align: center;
-  padding: .7rem;
+  padding: 0.7rem;
 }
 
-.btn{
+.btn {
   /* width: 100%; */
   display: flex;
   /* justify-content: center; */
@@ -456,35 +463,189 @@ tbody tr td{
 }
 
 .btn #editBtn,
-.btn #deleteBtn{
-  padding: .3rem;
+.btn #deleteBtn {
+  padding: 0.3rem;
   width: 50px;
 }
 
-.btn #editBtn{
+.btn #editBtn {
   background: #38ffe8;
 }
 
-.btn #deleteBtn{
+.btn #deleteBtn {
   background: red;
   color: rgb(60, 60, 60);
 }
 
-@media screen and (max-width:966px) {
-  .container{
+.profilemodal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.profilemodal.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modalcard {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
+}
+
+.profilemodal.show .modalcard {
+  transform: scale(1);
+}
+
+.modalcard #closeModal {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: #f1f5f9;
+  transition: background 0.2s ease;
+  color: black;
+  font-size: 1rem;
+  -webkit-text-fill-color: black;
+}
+
+.modalcard #closeModal:hover {
+  background: #e2e8f0;
+  color: black;
+}
+
+.modalAvatar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background-color: #2bc49a;
+  color: #0f172a;
+  font-size: 3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.modalSubtitle {
+  margin: 4px 0 24px;
+  font-size: 20px;
+  color: #64748b;
+}
+
+.modalInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.infoBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.infoBox .info-icon {
+  font-size: 18px;
+  width: 22px;
+  text-align: center;
+}
+
+.infoBox .blue-icon {
+  color: #2563eb;
+}
+
+.infoBox .amber-icon {
+  color: #d97706;
+}
+
+.infoBox .infoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.infoBox .infoText .infoLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.infoBox .infoText span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.modalcard #CloseBtn {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.3rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-weight: 700;
+  background: #ff2222;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.modalcard #CloseBtn:hover {
+  transform: translateY(-3px);
+}
+
+@media screen and (max-width: 966px) {
+  .container {
     width: 20%;
   }
 
-  .container h2{
+  .container h2 {
     font-size: 2rem;
   }
 
-
-  .box{
+  .box {
     width: 80%;
   }
 
-  .box input{
+  .box input {
     width: 75%;
   }
 
@@ -493,53 +654,68 @@ tbody tr td{
   .text #closeBtn:hover,
   .updateModalContent #updateBtn:hover,
   .top .profile #avatar:hover,
-  .top .profile .dropdown .row #logOut:hover{
+  .top .profile .dropdown .row #logOut:hover,
+  .modalcard #closeModal:hover,
+  .modalcard #CloseBtn:hover {
     transform: none;
   }
 
-  .dataFlow table{
+  .dataFlow table {
     table-layout: auto;
   }
 
-  .btn{
+  .btn {
     gap: 1rem;
   }
 
-  .box button{
+  .box button {
     width: 17%;
   }
 
   .updateModalContent,
-  .modalContent{
+  .modalContent {
     width: 62%;
   }
 
-  .updateModalContent #updateBtn{
+  .updateModalContent #updateBtn {
     width: 25%;
     /* padding-right: .5rem; */
-    margin-left: .4rem;
+    margin-left: 0.4rem;
   }
 
-  .updateModalContent input{
+  .updateModalContent input {
     width: 70%;
   }
 
-  .chooser{
+  .chooser {
     flex-direction: column;
-    gap: .5rem;
+    gap: 0.5rem;
   }
 
-  .top .profile .dropdown{
+  .top .profile .dropdown {
     position: absolute;
     background: #38ffe8;
     top: 50px;
-    left: -130px;
+    left: -90px;
     padding: 1rem;
-    width: fit-content;
+    width: 200px;
     height: fit-content;
     box-shadow: 0 0 10px rgba(56, 255, 232, 0.701);
-    border-radius: .5rem;
+    border-radius: 0.5rem;
     display: none;
     z-index: 10;
+  }
+
+  .modalcard {
+    max-width: 420px;
+    width: 80%;
+  }
+
+  .modalTitle {
+    font-size: 1.5rem;
+  }
+
+  .modalSubtitle {
+    font-size: 15px;
   }
 }

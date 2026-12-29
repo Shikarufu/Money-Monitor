@@ -19,7 +19,6 @@
       referrerpolicy="no-referrer"
     />
     <script defer src="../Javascript/home.js"></script>
-    
   </head>
   <body>
     <div class="contain">
@@ -59,23 +58,34 @@
               <div id="avatar"><span id="userIconName"></span></div>
               <div class="dropdown" id="dropdown">
                 <div class="row">
-                  <i
-                    class="fa-solid fa-user"
-                    style="color: rgb(88, 39, 187)"
-                  ></i>
-                  <span id="username"></span>
-                </div>
-                <div class="row" style="margin: 1rem 0 1rem 0">
-                  <i
-                    class="fa-solid fa-envelope"
-                    style="color: rgb(221, 136, 18)"
-                  ></i>
-                  <span id="usermail"></span>
+                  <a href="" id="profile">
+                    <i class="fa-regular fa-user" style="color: rgb(46, 46, 179);"></i>
+                    <span >Profile</span>
+                  </a>
+                  <div class="divider"></div>
                 </div>
 
-                <div class="row">
-                  <button id="logOut">Logout</button>
+                <div class="divider"></div>
+
+                <div class="row" style="margin-top: 1rem;">
+                  <a href="" id="editProfile">
+                    <i class="fa-regular fa-pen-to-square" style="color: rgb(206, 131, 50);"></i>
+                    <span>Edit Profile</span>
+                  </a>
+                <div class="divider"></div>
+
                 </div>
+
+                <div class="divider"></div>
+
+                <div class="row" style="margin-top: 1rem;">
+                  <a type="button" id="logOut">
+                    <i class="fa-solid fa-arrow-right-from-bracket" style="color: rgb(255, 23, 23);""></i>
+                    <span>Logout</span>
+                  </a>
+                </div>
+                <div class="divider"></div>
+
               </div>
             </div>
           </div>
@@ -121,6 +131,42 @@
         </div>
         <input type="text" id="updateAmount" placeholder="Update your amount" />
         <button id="updateBtn">update</button>
+      </div>
+    </div>
+
+    <!-- profile modal -->
+    <div class="profilemodal" id="profilemodal">
+      <div class="modalcard">
+        <button class="closeModal" id="closeModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modalAvatar">
+          <span id="userIconNamE"></span>
+        </div>
+
+        <h2 class="modalTitle">My Profile</h2>
+        <p class="modalSubtitle">Manage your account detail</p>
+
+        <div class="modalInfo">
+          <div class="infoBox">
+            <i class="fa-regular fa-user info-icon blue-icon"></i>
+            <div class="infoText">
+              <span class="infoLabel">Fullname</span>
+              <span id="userName"></span>
+            </div>
+          </div>
+
+          <div class="infoBox">
+            <i class="fa-regular fa-envelope info-icon amber-icon"></i>
+            <div class="infoText">
+              <span class="infoLabel">Email Address</span>
+              <span id="userMail"></span>
+            </div>
+          </div>
+        </div>
+
+        <button class="closeModal" id="CloseBtn">Close</button>
       </div>
     </div>
   </body>
