@@ -91,3 +91,13 @@ okayBtn.addEventListener("click",(e)=>{
     msg.style.display="none";
   }
 });
+
+window.addEventListener("DOMContentLoaded",()=>{
+  const savedUser=localStorage.getItem("id");
+  if(savedUser){
+    document.body.classList.add("fade-out");
+    setTimeout(()=>{
+      window.location.href="./frontend/HTML/home.html";
+    },500);
+  }
+});

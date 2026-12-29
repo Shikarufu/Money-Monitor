@@ -57,8 +57,34 @@ if(id){
   });
 }
 
+window.addEventListener("DOMContentLoaded",async(e)=>{
+  e.preventDefault();
+  const id=localStorage.getItem("id");
+
+  if(!id){
+    e.preventDefault();
+    
+    document.body.classList.add("fade-out");
+    setTimeout(()=>{
+      window.location.href="../../index.html";
+    },500);
+  }
+
+  try{
+    const response=await fetch(`${api_key}/users/${id}`);
+    if(response.ok){
+      // const user=await response.json();
+      // showMsg("Success",`Welcome back ${user.name}`,"#52FF5D");
+    }
+  }catch(err){
+    showMsg("Error","Server is offline","#ff0000");
+  }
+
+});
+
 logOut.addEventListener("click",(e)=>{
   localStorage.removeItem("userId");
+  localStorage.removeItem("id");
   e.preventDefault();
   document.body.classList.add("fade-out");
   setTimeout(()=>{
