@@ -132,7 +132,7 @@ async function renderInfo(){
         el.textContent = d.name.charAt(0).toUpperCase();
       });
 
-      userName.textContent=d.name;
+      username.textContent=d.name;
       editName.textContent=d.name;
       editProfileModal.classList.remove("show");
     }
