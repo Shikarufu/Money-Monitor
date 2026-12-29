@@ -109,7 +109,7 @@ signUpBtn.addEventListener("click",async(e)=>{
   }
 
   try{
-    const response=await fetch("http://localhost:8082/api/users/register",{
+    const response=await fetch(`${api_key}/users/register`,{
       method:"POST",
       headers:{
         "Content-Type":"application/json"

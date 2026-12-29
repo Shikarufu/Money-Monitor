@@ -1,1 +1,1 @@
-const api_key="money-monitor-backend-service-production.up.railway.app/api";
+const api_key="https://money-monitor-backend-service-production.up.railway.app/api";

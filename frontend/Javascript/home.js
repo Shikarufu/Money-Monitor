@@ -42,7 +42,7 @@ const id=localStorage.getItem("id");
 const userId=localStorage.getItem("userId");
 
 if(id){
-  fetch(`http://localhost:8082/api/users/${id}`)
+  fetch(`${api_key}/users/${id}`)
   .then(async r=>{
     return r.json().then(d=>({ok:r.ok,d}));
   })
@@ -91,7 +91,6 @@ function getEntries(monthKey){
 function saveEntries(monthKey,entries){
   localStorage.setItem(`money_${monthKey}`,JSON.stringify(entries));
 }
-const api="http://localhost:8082/api/money"
 
 
 
@@ -114,7 +113,7 @@ function deletE(id){
 }
 
 function edit(id){
-  fetch(`${api}/${id}`)
+  fetch(`${api_key}/money/${id}`)
   .then(r=>r.json())
   .then(data=>{
     currentId=data.id;
@@ -130,7 +129,7 @@ updateBtn.addEventListener("click",()=>{
     amount:updateAmount.value,
   }
 
-  fetch(`${api}/${currentId}`,{
+  fetch(`${api_key}/money/${currentId}`,{
     method:"PUT",
     headers:{
       "Content-Type":"application/json"
@@ -170,7 +169,7 @@ async function addEntries() {
     amountToSave = raw / currencies.riel.rate;  // KHR -> USD
   }
 
-  await fetch(`${api}/addMoney/${userId}`, {
+  await fetch(`${api_key}/money/addMoney/${userId}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ amount: amountToSave })
@@ -259,7 +258,7 @@ function formatCurrency(amount, currencyKey) {
 
 async function renderTable() {
   const period = selector.value;
-  const res = await fetch(`${api}/getMoney/${userId}?period=${period}`);
+  const res = await fetch(`${api_key}/money/getMoney/${userId}?period=${period}`);
   const data = await res.json();
 
   currentEntries = data.entries || [];
