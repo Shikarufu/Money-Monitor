@@ -261,10 +261,12 @@ closeBtn.addEventListener("click", () => {
 
 async function addEntries() {
   const raw = parseFloat(amountInput.value);
-  if (isNaN(raw) || raw <= 0) {
-    showMsg("Error", "Enter number only", "#ff0000");
+  if ((isNaN(raw) || raw <= 0) || (raw === "")) {
+    showMsg("Error", "Enter number only, and empty space not accepted", "#ff0000");
+    amountInput.value="";
     return;
   }
+
 
   const selectedCurrency = currencySelector.value;
   let amountToSave = raw;
@@ -400,6 +402,29 @@ function filterByPeriod(entries, period) {
   });
 }
 
+
+// this function convert to your current time not to UTC
+
+function formatDate(dateString) {
+  if (!dateString) return "";
+
+  
+
+  const utcString =
+    dateString.endsWith("Z") || /[+-]\d{2}:?\d{2}$/.test(dateString)
+      ? dateString
+      : `${dateString}Z`;
+
+  return new Date(utcString).toLocaleString("en-IN", {
+    // timeZone: "Asia/Kolkata", //time zone change where you at
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 function drawRows() {
   const period = filterSelector.value; // "main", "byDay", "byWeek", "byMonth"
   const monthPeriod = selector.value; // "this", "last", etc.
@@ -433,7 +458,7 @@ function drawRows() {
     row.innerHTML = `
       <td>${index + 1}</td>
       <td>${formatCurrency(usd, selectedCurrency)}</td>
-      <td>${item.created_at}</td>
+      <td>${formatDate(item.created_at)}</td>
       <td>
         <div class="btn">
           <button type="button" id="editBtn" onclick="edit(${item.id})">Edit</button>

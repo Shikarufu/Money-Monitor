@@ -604,19 +604,19 @@ tbody tr td {
   flex-direction: column;
 }
 
-.infoBox .infoText .infoLabel {
+/* .infoBox .infoText .infoLabel {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #64748b;
   margin-bottom: 2px;
-}
+} */
 
-.infoBox .infoText span {
+/* .infoBox .infoText span {
   font-size: 14px;
   font-weight: 600;
   color: #1e293b;
-}
+} */
 
 .modalcard #CloseBtn {
   width: 100%;
