@@ -8,6 +8,14 @@ const password=document.getElementById("password"),
 const signIn=document.querySelector(".signIn");
 let isLogin=false;
 
+const pw=document.querySelector(".pw");
+const eye=document.getElementById("eye");
+
+eye.addEventListener("click", function(){
+  this.classList.toggle("fa-eye-slash");
+  const type = pw.getAttribute("type") === "password" ? "text" : "password";
+  pw.setAttribute("type", type);
+});
 
 const typedHome=new Typed('#home-typed',{
   strings: ['<span style="color:white;">Welcome to</span> Money Monitor',"Monitor all your spent"],
@@ -38,10 +46,9 @@ password.addEventListener("input",()=>{
 
 
 signIn.addEventListener("click",async()=>{
-  const logUser={
-    email:email.value,
-    password:password.value,
-  }
+  
+
+  
 
   function showMsg(title,subTitle,color,status=false){
     msgModal.classList.add("show");
@@ -50,29 +57,41 @@ signIn.addEventListener("click",async()=>{
     headMsg.style.color=color;
     isLogin=status;
   }
-  
-  try{
-    const response=await fetch(`${api_key}/users/login`,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify(logUser),
-    });
+  const emailValue = email.value.trim();
+  if (!validator.isEmail(emailValue)) {
+    showMsg("Error", "Email is invalid", "#ff0000", false);
+    return;
+  } 
+  else{
+    const logUser={
+      email:email.value,
+      password:password.value,
+    }
+    
+    try{
+      const response=await fetch(`${api_key}/users/login`,{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify(logUser),
+      });
 
-    const data=await response.json();
-    if(response.ok){
-      showMsg("Success",`Welcome back ${data.name}`,"#52FF5D",true);
-      localStorage.setItem("id",data.id);
-      localStorage.setItem("userId",data.id);
+      const data=await response.json();
+      if(response.ok){
+        showMsg("Success",`Welcome back ${data.name}`,"#52FF5D",true);
+        localStorage.setItem("id",data.id);
+        localStorage.setItem("userId",data.id);
+      }
+      if(!response.ok){
+        showMsg("Error",data.msg,"#ff0000",false);
+      }
     }
-    if(!response.ok){
-      showMsg("Error",data.msg,"#ff0000",false);
+    catch(error){
+      showMsg("Error","Server is offline","#ff0000",false);
     }
   }
-  catch(error){
-    showMsg("Error","Server is offline","#ff0000",false);
-  }
+  
 });
 
 signUp.addEventListener("click",(e)=>{

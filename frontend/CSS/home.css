@@ -47,7 +47,7 @@ body.fade-out {
 }
 
 .box input {
-  padding: 0.7rem;
+  padding: 0.6rem;
   background: #c2ffb4;
   border-style: none;
   margin-top: 1rem;
@@ -60,7 +60,7 @@ body.fade-out {
 }
 
 .box button {
-  padding: 0.4rem;
+  padding: 0.6rem;
   border-radius: 0.5rem;
   border-style: none;
   background: #f9bc60;
@@ -257,6 +257,7 @@ button {
 .filter select option:disabled {
   color: #ed0da2;
 }
+
 
 .dataFlow {
   margin-top: 1rem;
@@ -687,7 +688,7 @@ tbody tr td {
   font-size: 14px;
   font-weight: 600;
   color: #1e293b;
-  padding: 0;
+  padding:0;
   font-family: inherit;
 }
 
@@ -736,6 +737,7 @@ footer{
 
   .box input {
     width: 75%;
+    padding: .8rem;
   }
 
   .modalContent #okayBtn:hover,
@@ -760,7 +762,14 @@ footer{
 
   .box button {
     width: 17%;
+    padding: .8rem;
   }
+
+  .btn #editBtn,
+  .btn #deleteBtn {
+    padding: 0.5rem;
+  }
+
 
   .updateModalContent,
   .modalContent {

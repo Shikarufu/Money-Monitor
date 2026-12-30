@@ -100,6 +100,25 @@ textarea{
   font-weight: 600;
 }
 
+.pwContainer{
+  position: relative;
+}
+
+.pwContainer input[type="password"],
+.pwContainer input[type="text"]{
+  width: 100%;
+  padding: 12px 36px 12px 12px;
+  box-sizing: border-box;
+}
+
+.fa-eye{
+  position: absolute;
+  top: 28%;
+  right: 4%;
+  cursor: pointer;
+  color: lightgray;
+}
+
 
 .formBox .signIn,
 .modalContent #okayBtn{

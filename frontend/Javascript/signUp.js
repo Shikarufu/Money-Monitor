@@ -12,6 +12,25 @@ backBtn.addEventListener("click", (e) => {
   }, 500);
 });
 
+
+const pw=document.querySelector(".pw"),
+      cf=document.querySelector(".cf");
+const eye=document.getElementById("eye")
+      eyeConfirm=document.getElementById("eyeCf");
+
+eye.addEventListener("click", function(){
+  this.classList.toggle("fa-eye-slash");
+  const type = pw.getAttribute("type") === "password" ? "text" : "password";
+  pw.setAttribute("type", type);
+});
+
+eyeConfirm.addEventListener("click", function(){
+  this.classList.toggle("fa-eye-slash");
+  const type = cf.getAttribute("type") === "password" ? "text" : "password";
+  cf.setAttribute("type", type);
+});
+
+
 const typedHome=new Typed('#home-typed',{
   strings: ['<span style="color:white;">Welcome to</span> Money Monitor',"Monitor all your spent"],
   typeSpeed:50,
