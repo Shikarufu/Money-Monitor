@@ -12,31 +12,32 @@ backBtn.addEventListener("click", (e) => {
   }, 500);
 });
 
+const pw = document.querySelector(".pw"),
+  cf = document.querySelector(".cf");
+const eye = document.getElementById("eye");
+eyeConfirm = document.getElementById("eyeCf");
 
-const pw=document.querySelector(".pw"),
-      cf=document.querySelector(".cf");
-const eye=document.getElementById("eye")
-      eyeConfirm=document.getElementById("eyeCf");
-
-eye.addEventListener("click", function(){
+eye.addEventListener("click", function () {
   this.classList.toggle("fa-eye-slash");
   const type = pw.getAttribute("type") === "password" ? "text" : "password";
   pw.setAttribute("type", type);
 });
 
-eyeConfirm.addEventListener("click", function(){
+eyeConfirm.addEventListener("click", function () {
   this.classList.toggle("fa-eye-slash");
   const type = cf.getAttribute("type") === "password" ? "text" : "password";
   cf.setAttribute("type", type);
 });
 
-
-const typedHome=new Typed('#home-typed',{
-  strings: ['<span style="color:white;">Welcome to</span> Money Monitor',"Monitor all your spent"],
-  typeSpeed:50,
-  backSpeed:30,
-  backDelay:2000,
-  loop:true,
+const typedHome = new Typed("#home-typed", {
+  strings: [
+    '<span style="color:white;">Welcome to</span> Money Monitor',
+    "Monitor all your spent",
+  ],
+  typeSpeed: 50,
+  backSpeed: 30,
+  backDelay: 2000,
+  loop: true,
 });
 
 password.addEventListener("input", () => {
@@ -124,37 +125,30 @@ signUpBtn.addEventListener("click", async (e) => {
     subMsg.textContent = subTitle;
   }
 
-  const emailValue = email.value.trim();
-  if (!validator.isEmail(emailValue)) {
-    showMsg("Error", "Email is invalid", "#ff0000", false);
-    return;
-  } 
-  
-  
-  else {
-    const createUser = {
-      name: Name.value,
-      email: email.value,
-      password: password.value,
-    };
-    try {
-      const response = await fetch(`${api_key}/users/register`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(createUser),
-      });
-      const data = await response.json();
-      if (response.ok) {
-        showMsg("Success", data.msg, "#52FF5D", true);
-      }
-      if (!response.ok) {
-        showMsg("Error", data.msg, "#ff0000", false);
-      }
-    } catch (error) {
-      showMsg("Error", "Server is offline", "#ff0000", false);
+  const createUser = {
+    name: Name.value,
+    email: email.value,
+    password: password.value,
+  };
+
+  try {
+    const response = await fetch(`${api_key}/users/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(createUser),
+    });
+    const data = await response.json();
+    if (response.ok) {
+      showMsg("Success", data.msg, "#52FF5D", true);
     }
+    else if (!response.ok) {
+      showMsg("Error", data.msg, "#ff0000", false);
+    }
+    
+  } catch (error) {
+    showMsg("Error", "Server is offline", "#ff0000", false);
   }
 });
 

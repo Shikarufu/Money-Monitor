@@ -58,40 +58,36 @@ signIn.addEventListener("click",async()=>{
     isLogin=status;
   }
   const emailValue = email.value.trim();
-  if (!validator.isEmail(emailValue)) {
-    showMsg("Error", "Email is invalid", "#ff0000", false);
-    return;
-  } 
-  else{
-    const logUser={
-      email:email.value,
-      password:password.value,
-    }
-    
-    try{
-      const response=await fetch(`${api_key}/users/login`,{
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json"
-        },
-        body:JSON.stringify(logUser),
-      });
+  
+  const logUser={
+    email:email.value,
+    password:password.value,
+  }
 
-      const data=await response.json();
-      if(response.ok){
-        showMsg("Success",`Welcome back ${data.name}`,"#52FF5D",true);
-        localStorage.setItem("id",data.id);
-        localStorage.setItem("userId",data.id);
-      }
-      if(!response.ok){
-        showMsg("Error",data.msg,"#ff0000",false);
-      }
+
+  try{
+    const response=await fetch(`${api_key}/users/login`,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify(logUser),
+    });
+
+    const data=await response.json();
+    if(response.ok){
+      showMsg("Success",`Welcome back ${data.name}`,"#52FF5D",true);
+      localStorage.setItem("id",data.id);
+      localStorage.setItem("userId",data.id);
     }
-    catch(error){
-      showMsg("Error","Server is offline","#ff0000",false);
+    if(!response.ok){
+      showMsg("Error",data.msg,"#ff0000",false);
     }
   }
-  
+  catch(error){
+    showMsg("Error","Server is offline","#ff0000",false);
+  }
+
 });
 
 signUp.addEventListener("click",(e)=>{

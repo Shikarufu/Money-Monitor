@@ -21,6 +21,16 @@ public class userController {
     userRepository userRepository;
     @Autowired
     PasswordEncoder passwordEncoder;
+
+//    email validation
+    private boolean isValidEmail(String email){
+        if((email == null) || (email.trim().isEmpty())){
+            return false;
+        }
+        String emailFormat="^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.trim().matches(emailFormat);
+    }
+
 //    create user account
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody users user){
@@ -35,6 +45,11 @@ public class userController {
         if((user.getPassword() == null) || (user.getPassword().isBlank())){
             return ResponseEntity.badRequest().body(Map.of("msg","Password is require!"));
         }
+
+        if(!isValidEmail(user.getEmail())){
+            return ResponseEntity.badRequest().body(Map.of("msg","Email is invalid format"));
+        }
+
         String name=user.getName();
         String email=user.getEmail();
         String pw=user.getPassword();
@@ -83,6 +98,10 @@ public class userController {
 
         if((lr.getPassword() == null) || (lr.getPassword().isBlank())){
             return ResponseEntity.badRequest().body(Map.of("msg","Password is require"));
+        }
+
+        if(!isValidEmail(lr.getEmail())){
+            return ResponseEntity.badRequest().body(Map.of("msg","Email is invalid format"));
         }
 
         if(user.isEmpty()){
