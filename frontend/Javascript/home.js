@@ -31,6 +31,15 @@ const closeModal = document.querySelectorAll(".closeModal"),
 // getMonth() return as index
 // if we take getMonth() -1 means 11-1=1 so it is november
 
+
+const typedHome=new Typed('#home-typed',{
+  strings: ['<span style="color:white;">Welcome to</span> Money Monitor',"Monitor all your spent"],
+  typeSpeed:50,
+  backSpeed:30,
+  backDelay:2000,
+  loop:true,
+});
+
 profile.addEventListener("click", (e) => {
   e.preventDefault();
   dropdown.classList.remove("show");

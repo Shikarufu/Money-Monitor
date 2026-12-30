@@ -8,6 +8,15 @@ const password=document.getElementById("password"),
 const signIn=document.querySelector(".signIn");
 let isLogin=false;
 
+
+const typedHome=new Typed('#home-typed',{
+  strings: ['<span style="color:white;">Welcome to</span> Money Monitor',"Monitor all your spent"],
+  typeSpeed:50,
+  backSpeed:30,
+  backDelay:2000,
+  loop:true,
+});
+
 password.addEventListener("input",()=>{
   msg.style.display="block";
 

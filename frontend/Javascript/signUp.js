@@ -12,6 +12,14 @@ backBtn.addEventListener("click", (e) => {
   }, 500);
 });
 
+const typedHome=new Typed('#home-typed',{
+  strings: ['<span style="color:white;">Welcome to</span> Money Monitor',"Monitor all your spent"],
+  typeSpeed:50,
+  backSpeed:30,
+  backDelay:2000,
+  loop:true,
+});
+
 password.addEventListener("input", () => {
   pwMsg.style.display = "block";
 

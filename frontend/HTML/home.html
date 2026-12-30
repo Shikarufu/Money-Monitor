@@ -23,7 +23,8 @@
   <body>
     <div class="contain">
       <main class="container">
-        <h2>Welcome to <span>Money Monitor</span></h2>
+        <!-- <h2>Welcome to <span id="home-typed"></span></h2> -->
+        <h2><span id="home-typed"></span></h2>
         <div class="box">
           <div class="top">
             <div class="chooser">
@@ -104,7 +105,7 @@
                   <th>Id</th>
                   <th>Amount</th>
                   <th>Date</th>
-                  <th>Action</th>
+                  <th style="width: 35%;">Action</th>
                 </thead>
 
                 <tbody id="dataBody"></tbody>
@@ -215,5 +216,11 @@
         </div>
       </div>
     </div>
+
+    <footer>
+      <h4>&copy;2026 Money Monitor. All rights reserved.</h4>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
   </body>
 </html>

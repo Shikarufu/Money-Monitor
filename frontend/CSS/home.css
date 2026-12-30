@@ -458,13 +458,13 @@ tbody tr td {
 .btn {
   /* width: 100%; */
   display: flex;
-  /* justify-content: center; */
+  justify-content: center;
   gap: 2rem;
 }
 
 .btn #editBtn,
 .btn #deleteBtn {
-  padding: 0.3rem;
+  padding: 0.4rem;
   width: 50px;
 }
 
@@ -713,17 +713,25 @@ tbody tr td {
   cursor: pointer;
 }
 
+footer{
+  text-align: center;
+  padding: 1rem;
+  font-size: 1.2rem;
+  color: #fffffe;
+}
+
 @media screen and (max-width: 966px) {
   .container {
     width: 20%;
   }
 
   .container h2 {
-    font-size: 2rem;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
   }
 
   .box {
-    width: 80%;
+    width: 95%;
   }
 
   .box input {
@@ -743,7 +751,7 @@ tbody tr td {
   }
 
   .dataFlow table {
-    table-layout: auto;
+    table-layout: fixed;
   }
 
   .btn {
@@ -778,7 +786,7 @@ tbody tr td {
     position: absolute;
     background: #38ffe8;
     top: 50px;
-    left: -90px;
+    left: -110px;
     padding: 1rem;
     width: 200px;
     height: fit-content;
