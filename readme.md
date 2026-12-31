@@ -27,6 +27,7 @@ Money-Monitor/
 │       ├── home.html
 │       └── signUp.html
 │   └── Javascript/
+│       ├── config.js
 │       ├── home.js
 │       ├── signIn.js 
 │       └── signUp.js
@@ -53,12 +54,17 @@ Money-Monitor/
    Open `index.html` directly in your web browser, or use the **Live Server** extension in VS Code.
 
 ## Check it out
-- **Shikarufu** – [View page](https://shikarufu.github.io/Money-Monitor/)
+- **Shikarufu** – [Money Monitor](https://money-monitor-berry.vercel.app/)
 
 ## Built With
-
+### Frontend
 - **HTML5** – Page structure
 - **CSS3** – Flexbox layout, transitions, and responsive media queries
+- **JS** - Fetching the data, interact the user
+### Backend
+- **SpringBoot** - Collection of API
+- #### Database
+  - **MySQL** - Stroing user data
 
 ## Future Enhancements
 
