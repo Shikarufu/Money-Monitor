@@ -7,15 +7,20 @@
     <script defer src="./frontend/Javascript/config.js"></script>
     <link rel="stylesheet" href="./frontend/CSS/signIn.css" />
     <!-- <script src="https://unpkg.com/validator@latest/validator.min.js"></script> -->
-
+    <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="./images/logo.png" />
-    <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Bitcount+Grid+Double:wght@100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Caveat:wght@400..700&family=Comic+Relief:wght@400;700&family=Dosis:wght@200..800&family=Exo:ital,wght@0,100..900;1,100..900&family=Fasthand&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Angkor&family=Bitcount+Grid+Double:wght@100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Caveat:wght@400..700&family=Comic+Relief:wght@400;700&family=Dosis:wght@200..800&family=Exo:ital,wght@0,100..900;1,100..900&family=Fasthand&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
 
     <script defer src="./frontend/Javascript/signIn.js"></script>
   </head>
   <body>
-
     <div class="contain">
       <main class="container">
         <!-- <h2>Welcome to <span>Money Monitor</span></h2> -->
@@ -24,10 +29,21 @@
         <div class="formBox">
           <h3>Welcome back | Sign In</h3>
           <div class="form">
-            <input type="text" id="email" placeholder="Enter your email" autocomplete="off" />
+            <input
+              type="text"
+              id="email"
+              placeholder="Enter your email"
+              autocomplete="off"
+            />
             <span id="msg"></span>
             <div class="pwContainer">
-              <input type="password" class="pw" id="password" placeholder="Enter your password" autocomplete="off" />
+              <input
+                type="password"
+                class="pw"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="off"
+              />
               <i class="fa-solid fa-eye" id="eye"></i>
             </div>
           </div>
@@ -45,13 +61,20 @@
       </div>
     </div>
 
-
-
     <footer>
       <h4>&copy;2026 Money Monitor. All rights reserved.</h4>
     </footer>
 
     <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
-
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .then(() => console.log("Service Worker registered!"))
+            .catch((err) => console.error("Registration failed:", err));
+        });
+      }
+    </script>
   </body>
 </html>

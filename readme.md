@@ -35,7 +35,9 @@ Money-Monitor/
 │   └── logo.png
 ├── index.html
 ├── LICENSE
-└── readme.md
+├── manifest.json
+├── readme.md
+└── sw.js
 ```
 
 ## Getting Started
